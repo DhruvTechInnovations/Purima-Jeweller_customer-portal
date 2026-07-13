@@ -1,0 +1,260 @@
+"use client";
+
+import {
+  Award,
+  Users,
+  Target,
+  Heart,
+  Shield,
+  TrendingUp,
+} from "lucide-react";
+import { ImageWithFallback } from "./figma/ImageWithFallback";
+
+export default function About() {
+  const milestones = [
+    { year: "1985", event: "Founded in Mumbai" },
+    { year: "1995", event: "Opened 5th store" },
+    { year: "2005", event: "Introduced Gold Schemes" },
+    { year: "2015", event: "Launched mobile app" },
+    { year: "2020", event: "50,000+ happy customers" },
+    { year: "2026", event: "Digital-first experience" },
+  ];
+
+  const values = [
+    {
+      icon: Shield,
+      title: "Trust & Transparency",
+      description:
+        "Every piece is BIS hallmarked with complete certification and transparent pricing",
+      color: "from-blue-400 to-indigo-400",
+    },
+    {
+      icon: Award,
+      title: "Quality Craftsmanship",
+      description:
+        "Master artisans with decades of experience craft each piece to perfection",
+      color:
+        "from-[var(--brand-gold-1)] to-[var(--brand-gold-2)]",
+    },
+    {
+      icon: Heart,
+      title: "Customer First",
+      description:
+        "Your satisfaction and happiness is at the heart of everything we do",
+      color: "from-pink-400 to-rose-400",
+    },
+    {
+      icon: TrendingUp,
+      title: "Innovation",
+      description:
+        "Blending traditional craftsmanship with modern fintech solutions",
+      color: "from-green-400 to-emerald-400",
+    },
+  ];
+
+  const team = [
+    {
+      name: "Mr. Jagath Reddy",
+      role: "Founder & CEO",
+    },
+    {
+      name: "Mr. Vineeth Reddy",
+      role: "Design Director",
+    },
+    {
+      name: "Mr. Hanuman Reddy",
+      role: "Operations Head",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[var(--brand-ivory)] to-white">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')]"></div>
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="  font-bold text-5xl lg:text-7xl mb-6">
+            Our Story
+          </h1>
+          <p className="text-xl lg:text-2xl text-white/90 max-w-3xl mx-auto">
+            Four decades of excellence, trust, and timeless
+            elegance
+          </p>
+        </div>
+      </section>
+
+      {/* Story Section */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="relative">
+              <div className="rounded-3xl overflow-hidden shadow-2xl">
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=600&fit=crop"
+                  alt="Purnima Jewellers heritage"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-[var(--brand-gold-1)]/20 rounded-full blur-3xl -z-10"></div>
+            </div>
+            <div className="space-y-6">
+              <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)]">
+                Legacy of Trust Since 1985
+              </h2>
+              <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
+                What began as a small family business in the
+                heart of Mumbai has grown into one of India's
+                most trusted jewellery brands. For over three
+                decades, we've been crafting moments of joy and
+                celebrating life's precious milestones with our
+                customers.
+              </p>
+              <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
+                Our journey is built on unwavering commitment to
+                quality, transparency, and customer
+                satisfaction. Every piece of jewellery that
+                leaves our showroom carries with it our promise
+                of excellence and authenticity.
+              </p>
+              <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
+                Today, we're proud to serve over 50,000
+                families, combining traditional craftsmanship
+                with modern fintech solutions to make gold
+                ownership accessible and rewarding for everyone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
+              Our Journey
+            </h2>
+            <p className="text-xl text-[var(--brand-maroon)]/70">
+              Key milestones in our story
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+            {milestones.map((milestone, index) => (
+              <div key={index} className="text-center group">
+                <div className="w-20 h-20 bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/80 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                  <span className="  font-bold text-xl text-[var(--brand-gold-1)]">
+                    {milestone.year}
+                  </span>
+                </div>
+                <p className="text-sm text-[var(--brand-maroon)]/70 font-medium">
+                  {milestone.event}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-20 bg-[var(--brand-ivory)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
+              Our Core Values
+            </h2>
+            <p className="text-xl text-[var(--brand-maroon)]/70 max-w-2xl mx-auto">
+              The principles that guide everything we do
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all group"
+              >
+                <div
+                  className={`w-14 h-14 rounded-xl bg-gradient-to-br ${value.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}
+                >
+                  <value.icon className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="  font-semibold text-xl text-[var(--brand-maroon)] mb-3">
+                  {value.title}
+                </h3>
+                <p className="text-[var(--brand-maroon)]/70">
+                  {value.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership Team */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
+              Meet Our Leadership
+            </h2>
+            <p className="text-xl text-[var(--brand-maroon)]/70">
+              The visionaries behind Purnima Jewellers
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {team.map((member, index) => (
+              <div key={index} className="text-center group">
+                <div className="relative mb-6 mx-auto w-48 h-48">
+                  <div className="w-full h-full rounded-2xl overflow-hidden shadow-xl group-hover:shadow-2xl transition-all">
+                    <ImageWithFallback
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-[var(--brand-gold-1)] px-4 py-2 rounded-lg shadow-lg">
+                    <Users className="w-5 h-5 text-[var(--brand-maroon)]" />
+                  </div>
+                </div>
+                <h3 className="  font-semibold text-2xl text-[var(--brand-maroon)] mb-2">
+                  {member.name}
+                </h3>
+                <p className="text-[var(--brand-maroon)]/70 font-medium">
+                  {member.role}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="  font-bold text-4xl lg:text-5xl mb-6">
+            Be Part of Our Story
+          </h2>
+          <p className="text-xl text-white/90 mb-8">
+            Visit our showrooms and experience the Purnima
+            Jewellers difference
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="/stores"
+              className="inline-flex items-center justify-center px-8 py-4 bg-[var(--brand-gold-1)] hover:bg-[var(--brand-gold-2)] text-[var(--brand-maroon)] rounded-xl font-semibold transition-all"
+            >
+              Find a Store
+            </a>
+            <a
+              href="/catalogue"
+              className="inline-flex items-center justify-center px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm border-2 border-white text-white rounded-xl font-semibold transition-all"
+            >
+              View Collections
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

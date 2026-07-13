@@ -4,7 +4,7 @@
   --font-size: 16px;
 
   /* Purnima Jewellers Brand Colors */
-  --brand-maroon: #5f2f3a;
+  --brand-maroon: #68182E;
   --brand-ivory: #fcf9d8;
   --brand-gold-1: #efcb4d;
   --brand-gold-2: #f9db72;
@@ -15,10 +15,10 @@
   --card-foreground: #2d1b21;
   --popover: #ffffff;
   --popover-foreground: #2d1b21;
-  --primary: #5f2f3a;
+  --primary: #681F32;
   --primary-foreground: #ffffff;
   --secondary: #fcf9d8;
-  --secondary-foreground: #5f2f3a;
+  --secondary-foreground: #681F32;
   --muted: #f5f1dc;
   --muted-foreground: #7a6b5f;
   --accent: #efcb4d;
@@ -32,7 +32,7 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --ring: #efcb4d;
-  --chart-1: #5f2f3a;
+  --chart-1: #5c1e2c;
   --chart-2: #efcb4d;
   --chart-3: #f9db72;
   --chart-4: #7a6b5f;
@@ -40,10 +40,10 @@
   --radius: 0.75rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #2d1b21;
-  --sidebar-primary: #5f2f3a;
+  --sidebar-primary: #681F32;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #fcf9d8;
-  --sidebar-accent-foreground: #5f2f3a;
+  --sidebar-accent-foreground: #681F32;
   --sidebar-border: rgba(95, 47, 58, 0.1);
   --sidebar-ring: #efcb4d;
 }
