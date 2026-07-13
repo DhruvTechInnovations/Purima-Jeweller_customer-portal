@@ -23,10 +23,10 @@ export default function Header() {
             <div className="">
               <span>
                 <img
-                  src="https://jplawsuvidha.com/Purnima%20Jewellers 3.png"
-                  alt="pj"
+                  src="/images/logo.png"
+                  alt="Purnima Jeweller Logo"
                   width="70px"
-                ></img>
+                />
               </span>
             </div>
             <div className="hidden sm:block">
