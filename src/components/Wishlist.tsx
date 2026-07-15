@@ -3,40 +3,63 @@
 import { Heart, X, ShoppingBag, RefreshCw } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+
+// Type definition for a wishlist item
+export type WishlistItem = {
+  id: number;
+  name: string;
+  price: number;
+  weight: string;
+  metal: string;
+  image: string;
+  category: string;
+  inStock: boolean;
+};
 
 export default function Wishlist() {
-  const wishlistItems = [
-    {
-      id: 2,
-      name: 'Traditional Gold Necklace',
-      price: 125000,
-      weight: '15.2g',
-      metal: 'Gold 22K',
-      image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=600&fit=crop',
-      category: 'Necklaces',
-      inStock: true,
-    },
-    {
-      id: 5,
-      name: 'Designer Gold Bangles',
-      price: 95000,
-      weight: '25.3g',
-      metal: 'Gold 22K',
-      image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=600&fit=crop',
-      category: 'Bangles',
-      inStock: true,
-    },
-    {
-      id: 8,
-      name: 'Antique Temple Jewellery',
-      price: 185000,
-      weight: '35.8g',
-      metal: 'Gold 22K',
-      image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=600&fit=crop',
-      category: 'Bridal',
-      inStock: false,
-    },
-  ];
+  // Fetch wishlist items from API
+  const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const fetchWishlist = async () => {
+      try {
+        setIsLoading(true)
+        const res = await fetch(`http://localhost:3005/api/v1/wishlist`, {
+          credentials: 'include'
+        });
+        const data = await res.json();
+        console.log(data.data)
+        const paresedData = data.data
+        if (data.success) {
+          setWishlistItems(paresedData || []);
+        }
+      } catch (err) {
+        console.error('Failed to fetch wishlist', err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchWishlist();
+  }, []);
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[var(--brand-ivory)] flex items-center justify-center">
+        <h1>loading...</h1>
+      </div>
+    )
+  }
+  async function handleDelete(id: any): Promise<void> {
+    const res = await fetch(`http://localhost:3005/api/v1/wishlist/toggle/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const data = await res.json();
+    if (data.success) {
+      setWishlistItems(wishlistItems.filter((item: any) => item.id !== id));
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[var(--brand-ivory)]">
@@ -60,29 +83,32 @@ export default function Wishlist() {
         {/* Wishlist Grid */}
         {wishlistItems.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {wishlistItems.map((item) => (
+            {wishlistItems?.filter((item: any) => item !== null)?.map((item: any, index: number) => (
               <div
-                key={item.id}
+                key={index}
                 className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group relative"
               >
                 {/* Remove Button */}
-                <button className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/95 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-red-50 transition-all group/remove shadow-md">
+                <button className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/95 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-red-50 transition-all group/remove shadow-md"
+                  onClick={() => handleDelete(item.id)}
+
+                >
                   <X className="w-5 h-5 text-[var(--brand-maroon)] group-hover/remove:text-red-500 transition-colors" />
                 </button>
 
                 {/* Stock Status Badge */}
-                {!item.inStock && (
+                {/* {!item.inStock && (
                   <div className="absolute top-4 left-4 z-10 bg-red-500 text-white px-3 py-1.5 rounded-lg font-semibold text-sm shadow-md">
                     Out of Stock
                   </div>
-                )}
+                )} */}
 
                 {/* Image */}
                 <div className="relative aspect-square overflow-hidden">
                   <ImageWithFallback
-                    src={item.image}
-                    alt={item.name}
-                    className={`w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ${!item.inStock ? 'opacity-60' : ''
+                    src={item?.image}
+                    // alt={item.name}
+                    className={`w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ${true ? 'opacity-100' : ''
                       }`}
                   />
                   <div className="absolute bottom-4 left-4 bg-[var(--brand-gold-1)] text-[var(--brand-maroon)] px-3 py-1.5 rounded-lg font-semibold text-sm">
@@ -99,11 +125,11 @@ export default function Wishlist() {
                     <span className="text-sm text-[var(--brand-maroon)]/60">{item.metal}</span>
                     <span className="text-sm text-[var(--brand-maroon)]/60">{item.weight}</span>
                   </div>
-                  <div className="flex items-center justify-between">
+                  {/* <div className="flex items-center justify-between">
                     <span className="text-2xl font-bold text-[var(--brand-maroon)]">
-                      ₹{item.price.toLocaleString()}
+                      ₹{item.price}
                     </span>
-                  </div>
+                  </div> */}
 
                   {/* Action Buttons */}
                   <div className="mt-4 flex space-x-3">

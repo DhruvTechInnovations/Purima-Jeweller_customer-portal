@@ -119,7 +119,7 @@ export default function Footer() {
             <ul className="space-y-4 mb-6">
               <li className="flex items-start space-x-3 text-white/80">
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                <span>Hyderabad,Telangana - 500070</span>
+                <span>21-6-400 Ghanshi Bazar Jhula, Near High Court Hyderabad, Telangana</span>
               </li>
               <li className="flex items-center space-x-3 text-white/80">
                 <Phone className="w-5 h-5 flex-shrink-0" />
@@ -157,8 +157,8 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-white/60 text-sm text-poppins">
-            © 2026 Purnima Jeweller. All rights reserved.|
-            Powered by DhruvTech Innovations | Crafted with love
+            © 2026 Purnima Jeweller Pvt Ltd. All rights reserved.|
+            Powered by DhruvTech Innovations Pvt Ltd. | Crafted with love
             in India
           </p>
           <p className="text-white/60 text-sm">

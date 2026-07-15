@@ -17,7 +17,7 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[var(--brand-maroon)] backdrop-blur-sm border-b border-[var(--brand-maroon)]/10 shadow-sm">
+    <header className="sticky top-10 z-50 bg-[var(--brand-maroon)] backdrop-blur-sm border-b border-[var(--brand-maroon)]/10 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -60,9 +60,9 @@ export default function Header() {
               aria-label="Wishlist"
             >
               <Heart className="w-6 h-6 text-white group-hover:fill-[var(--brand-gold-1)] group-hover:text-[var(--brand-gold-1)] transition-all" />
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[var(--brand-gold-1)] text-[var(--brand-maroon)] rounded-full flex items-center justify-center text-xs font-semibold">
+              {/* <span className="absolute -top-1 -right-1 w-5 h-5 bg-[var(--brand-gold-1)] text-[var(--brand-maroon)] rounded-full flex items-center justify-center text-xs font-semibold">
                 3
-              </span>
+              </span> */}
             </Link>
             <Link
               href="/login"

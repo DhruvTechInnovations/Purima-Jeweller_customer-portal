@@ -7,7 +7,7 @@ export default function Register() {
     const [mobile, setMobile] = useState('')
     const [address, setAddress] = useState('')
     const [govIdType, setGovIdType] = useState('')
-    const [selectedFile, setSelectedFile] = useState('')
+    const [selectedFile, setSelectedFile] = useState<File | string>('')
     const fileref = useRef(null)
 
     const handleSubmit = async (e: any) => {
