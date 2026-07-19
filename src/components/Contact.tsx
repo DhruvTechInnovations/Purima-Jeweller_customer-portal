@@ -27,7 +27,7 @@ export default function Contact() {
     {
       icon: Phone,
       title: 'Call Us',
-      description: 'Mon-Sat: 10 AM - 8 PM',
+      description: 'Mon-Sun: 10 AM - 10 PM',
       value: '+91 98765 43210',
       action: 'tel:+919876543210',
       color: 'from-green-400 to-emerald-400',
@@ -53,12 +53,12 @@ export default function Contact() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[var(--brand-ivory)] to-white">
       {/* Header */}
-      <section className="bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-20">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-['Playfair_Display'] font-bold text-5xl lg:text-6xl mb-6">
+          <h1 className="font-semibold text-5xl lg:text-6xl mb-6">
             Get in Touch
           </h1>
-          <p className="text-xl text-white/90 max-w-2xl mx-auto">
+          <p className="text-xl text-[var(--brand-maroon)]/90 max-w-2xl mx-auto ">
             Have questions? We're here to help. Reach out to us through any of the channels below.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function Contact() {
                 <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${method.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                   <method.icon className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="font-['Playfair_Display'] font-semibold text-xl text-[var(--brand-maroon)] mb-2">
+                <h3 className="font-semibold text-xl text-[var(--brand-maroon)] mb-2">
                   {method.title}
                 </h3>
                 <p className="text-sm text-[var(--brand-maroon)]/60 mb-3">
@@ -100,7 +100,7 @@ export default function Contact() {
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
             <div>
-              <h2 className="font-['Playfair_Display'] font-bold text-4xl text-[var(--brand-maroon)] mb-6">
+              <h2 className="font-semibold text-4xl text-[var(--brand-maroon)] mb-6">
                 Send Us a Message
               </h2>
               <p className="text-lg text-[var(--brand-maroon)]/70 mb-8">
@@ -206,7 +206,7 @@ export default function Contact() {
                     <MessageCircle className="w-7 h-7" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-['Playfair_Display'] font-semibold text-xl mb-1">
+                    <h3 className="font-semibold text-xl mb-1">
                       Need Immediate Help?
                     </h3>
                     <p className="text-white/90 text-sm">
@@ -228,7 +228,7 @@ export default function Contact() {
             {/* Store Information */}
             <div className="space-y-8">
               <div>
-                <h2 className="font-['Playfair_Display'] font-bold text-4xl text-[var(--brand-maroon)] mb-6">
+                <h2 className="font-semibold text-4xl text-[var(--brand-maroon)] mb-6">
                   Visit Our Flagship Store
                 </h2>
                 <div className="bg-white rounded-2xl p-8 shadow-xl space-y-6">
@@ -239,8 +239,8 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold text-[var(--brand-maroon)] mb-2">Address</h3>
                       <p className="text-[var(--brand-maroon)]/70">
-                        123 MG Road, Jewellery District<br />
-                        Mumbai - 400001, Maharashtra, India
+                        21-6-400 Ghanshi Bazar, Jhula, Near High Court<br />
+                        Hyderabad, Telangana, Maharashtra, India
                       </p>
                     </div>
                   </div>
@@ -276,8 +276,8 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold text-[var(--brand-maroon)] mb-2">Business Hours</h3>
                       <div className="text-[var(--brand-maroon)]/70 space-y-1">
-                        <p>Monday - Saturday: 10:00 AM - 8:00 PM</p>
-                        <p>Sunday: 11:00 AM - 6:00 PM</p>
+                        <p>Monday - Sunday: 10:00 AM - 10:00 PM</p>
+                        {/* <p>Sunday: 11:00 AM - 6:00 PM</p> */}
                       </div>
                     </div>
                   </div>
@@ -289,9 +289,17 @@ export default function Contact() {
                 <div className="w-full h-full bg-gradient-to-br from-[var(--brand-ivory)] to-white flex items-center justify-center">
                   <div className="text-center">
                     <MapPin className="w-12 h-12 text-[var(--brand-maroon)]/30 mx-auto mb-3" />
-                    <p className="text-[var(--brand-maroon)]/60 font-semibold">
+                    {/* <p className="text-[var(--brand-maroon)]/60 font-semibold">
                       Interactive map
-                    </p>
+                    </p> */}
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.8191661426!2d77.25384750471442!3d19.437401703504308!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4dc2560f3f9f1351%3A0x7a1b960c586780c0!2sHyderabad%2C%20Telangana%2C%20India!5e0!3m2!1sen!2sin!4v1678886400000!5m2!1sen!2sin"
+                      width="600"
+                      height="450"
+                      style={{ border: "0" }}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    ></iframe>
                   </div>
                 </div>
               </div>

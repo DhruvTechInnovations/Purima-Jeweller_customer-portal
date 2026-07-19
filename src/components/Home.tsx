@@ -225,14 +225,14 @@ export default function Home() {
       {/* Gold Rate & Schemes */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div>
             {/* Gold Rate Widget */}
-            <div className="lg:col-span-1">
+            {/* <div className="lg:col-span-1">
               <GoldRateWidget />
-            </div>
+            </div> */}
 
             {/* Scheme Highlights */}
-            <div className="lg:col-span-2">
+            <div >
               <div className="mb-8">
                 <h2 className="font-bold text-4xl text-[var(--brand-maroon)] mb-3">
                   Gold Saving Schemes
@@ -242,7 +242,7 @@ export default function Home() {
                   rewarding schemes
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-3 gap-6">
                 {schemes.map((scheme) => (
                   <div
                     key={scheme.title}
@@ -269,18 +269,20 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <div className="mt-8 bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 rounded-2xl p-8 text-white">
-                <h3 className="font-semibold text-2xl mb-3">
-                  Want to enrol in a scheme?
-                </h3>
-                <p className="text-white/90 mb-6">
-                  Download our mobile app for seamless
-                  enrollment and track your gold savings on the
-                  go
-                </p>
-                <button className="bg-[var(--brand-gold-1)] hover:bg-[var(--brand-gold-2)] text-[var(--brand-maroon)] px-6 py-3 rounded-xl font-semibold transition-colors cursor-pointer">
-                  Download App Now
-                </button>
+              <div className="flex items-center justify-center">
+                <div className="mt-8 bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 rounded-2xl p-8 text-white w-[400px]">
+                  <h3 className="font-semibold text-2xl mb-3">
+                    Want to enrol in a scheme?
+                  </h3>
+                  <p className="text-white/90 mb-6">
+                    Download our mobile app for seamless
+                    enrollment and track your gold savings on the
+                    go
+                  </p>
+                  <button className="bg-[var(--brand-gold-1)] hover:bg-[var(--brand-gold-2)] text-[var(--brand-maroon)] px-6 py-3 rounded-xl font-semibold transition-colors cursor-pointer">
+                    Download App Now
+                  </button>
+                </div>
               </div>
             </div>
           </div>

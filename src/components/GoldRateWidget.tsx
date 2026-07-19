@@ -8,7 +8,7 @@ export default function GoldRateWidget() {
   const { data, isLoading } = useQuery({
     queryKey: ["goldPrice"],
     queryFn: async () => {
-      const response = await axios.get("http://localhost:3001/api/gold-price/get-price", { withCredentials: true });
+      const response = await axios.get("http://localhost:3002/api/gold-price/get-price", { withCredentials: true });
       console.log("response====>", response)
       return response.data;
     },
@@ -21,7 +21,7 @@ export default function GoldRateWidget() {
   const priceData = data?.data && Array.isArray(data.data) && data.data.length > 0 ? data.data[0].price : null;
 
   // Provide fallback prices if the API fails or is loading
-  const current24KPrice = priceData ? `₹${priceData.toLocaleString('en-IN')}` : "₹13,850";
+  const current24KPrice = priceData ? `₹${Number(priceData).toLocaleString('en-IN')}` : "₹13,850";
   const current22KPrice = priceData ? `₹${Math.floor(priceData * (22 / 24)).toLocaleString('en-IN')}` : "₹11,280";
 
   const rates = [

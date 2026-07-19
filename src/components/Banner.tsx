@@ -12,7 +12,7 @@ export default function Banner() {
   const { data: goldData } = useQuery({
     queryKey: ["gold-price-banner"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3001/api/gold-price/get-price", {
+      const res = await axios.get("http://localhost:3002/api/gold-price/get-price", {
         withCredentials: true,
       });
       return res.data;
@@ -24,25 +24,29 @@ export default function Banner() {
   if (!isVisible) return null;
 
   // Extract gold rate values safely
-  const goldPrice24K = goldData?.data?.[0]?.price;
-  const goldPrice22K = goldPrice24K ? (goldPrice24K * (22 / 24)).toFixed(2) : null;
-
+  const goldPrice24K1 = goldData?.data?.[0]?.price;
+  console.log("goldPrice24K1", typeof (goldPrice24K1))
+  const goldPrice24K = Math.round(goldPrice24K1).toLocaleString('en-In')
+  console.log("goldPrice24K", typeof (goldPrice24K))
+  const goldPrice22K = goldPrice24K1
+    ? Math.round(goldPrice24K1 * (22 / 24)).toLocaleString("en-IN")
+    : null;
   // Create announcement items for the scrolling ticker
   const announcements = [
     {
       icon: <TrendingUp className="w-4 h-4 text-[var(--brand-gold-1)] animate-pulse" />,
       text: goldPrice24K
-        ? `Live Gold Rates Today — 24K: ₹${goldPrice24K}/g | 22K: ₹${goldPrice22K}/g`
+        ? `Live Gold Rates Today - 24K: ₹${goldPrice24K}/g | 22K: ₹${goldPrice22K}/g`
         : "Loading Live Gold Rates...",
     },
     {
       icon: <Percent className="w-4 h-4 text-[var(--brand-gold-1)]" />,
       text: "Festive Special: Up to 25% OFF on making charges! Code: PURNIMA25",
     },
-    {
-      icon: <Truck className="w-4 h-4 text-[var(--brand-gold-1)]" />,
-      text: "Free Insured Home Delivery & Transit Insurance across India",
-    },
+    // {
+    //   icon: <Truck className="w-4 h-4 text-[var(--brand-gold-1)]" />,
+    //   text: "Free Insured Home Delivery & Transit Insurance across India",
+    // },
     {
       icon: <Sparkles className="w-4 h-4 text-[var(--brand-gold-1)]" />,
       text: "All Jewellery is 100% BIS Hallmarked & HUID Certified",
@@ -50,7 +54,7 @@ export default function Banner() {
   ];
 
   // Repeat items to ensure seamless loop
-  const tickerItems = [...announcements, ...announcements, ...announcements];
+  const tickerItems = [...announcements, ...announcements];
 
   return (
     <div className="sticky top-0 w-full bg-gradient-to-r from-[var(--brand-maroon)] via-[#7d1c37] to-[var(--brand-maroon)] text-white text-xs sm:text-sm py-2.5 px-4 overflow-hidden border-b border-[var(--brand-gold-1)]/20 shadow-md transition-all duration-300 z-50">
@@ -71,13 +75,13 @@ export default function Banner() {
         </div>
 
         {/* Dismiss Button */}
-        <button
+        {/* <button
           onClick={() => setIsVisible(false)}
           className="p-1 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus:ring-1 focus:ring-[var(--brand-gold-1)]/50"
           aria-label="Dismiss Banner"
         >
           <X className="w-4 h-4" />
-        </button>
+        </button> */}
       </div>
     </div>
   );

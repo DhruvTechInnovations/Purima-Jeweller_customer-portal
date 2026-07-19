@@ -414,7 +414,7 @@ export default function Catalogue() {
                       {/* <span className="text-2xl font-bold text-[var(--brand-maroon)]">
                         ₹{product.price.toLocaleString()}
                       </span> */}
-                      <button className="px-4 py-2 bg-[var(--brand-maroon)] text-white rounded-lg font-semibold hover:bg-[var(--brand-maroon)]/90 transition-colors text-sm">
+                      <button className="px-4 py-2 bg-[var(--brand-maroon)] text-white rounded-lg font-semibold hover:bg-[var(--brand-maroon)]/90 transition-colors text-sm cursor-pointer">
                         View Details
                       </button>
                     </div>

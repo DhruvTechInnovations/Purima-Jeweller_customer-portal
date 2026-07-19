@@ -67,7 +67,7 @@ export default function Wishlist() {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="font-['Playfair_Display'] font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)]">
+            <h1 className="font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)]">
               My Wishlist
             </h1>
             <div className="flex items-center space-x-2 bg-white px-4 py-2 rounded-xl shadow-sm">
@@ -118,7 +118,7 @@ export default function Wishlist() {
 
                 {/* Details */}
                 <div className="p-5">
-                  <h3 className="font-['Playfair_Display'] font-semibold text-xl text-[var(--brand-maroon)] mb-2">
+                  <h3 className="font-semibold text-xl text-[var(--brand-maroon)] mb-2">
                     {item.name}
                   </h3>
                   <div className="flex items-center justify-between mb-3">
@@ -154,7 +154,7 @@ export default function Wishlist() {
             <div className="w-24 h-24 bg-[var(--brand-ivory)] rounded-full flex items-center justify-center mx-auto mb-6">
               <Heart className="w-12 h-12 text-[var(--brand-maroon)]/30" />
             </div>
-            <h2 className="font-['Playfair_Display'] font-bold text-3xl text-[var(--brand-maroon)] mb-3">
+            <h2 className="font-semibold text-3xl text-[var(--brand-maroon)] mb-3">
               Your wishlist is empty
             </h2>
             <p className="text-lg text-[var(--brand-maroon)]/70 mb-8 max-w-md mx-auto">
