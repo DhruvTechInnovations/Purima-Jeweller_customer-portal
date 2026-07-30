@@ -60,7 +60,7 @@ export default function Privacy() {
         {/* Introduction */}
         <div className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed mb-4">
-            At Purnima Jewellers, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
+            At Purnima Jeweller, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
           </p>
           <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
             By using our services, you agree to the collection and use of information in accordance with this policy.
@@ -90,7 +90,7 @@ export default function Privacy() {
             If you have any questions or concerns about our privacy practices, please contact our Data Protection Officer:
           </p>
           <div className="space-y-2">
-            <p className="text-white/90">Email: <a href="mailto:privacy@purnimajewellers.com" className="text-[var(--brand-gold-1)] font-semibold hover:text-[var(--brand-gold-2)] transition-colors">privacy@purnimajewellers.com</a></p>
+            <p className="text-white/90">Email: <a href="mailto:privacy@purnimajeweller.com" className="text-[var(--brand-gold-1)] font-semibold hover:text-[var(--brand-gold-2)] transition-colors">privacy@purnimajeweller.com</a></p>
             <p className="text-white/90">Phone: <a href="tel:+919876543210" className="text-[var(--brand-gold-1)] font-semibold hover:text-[var(--brand-gold-2)] transition-colors">+91 98765 43210</a></p>
           </div>
         </div>

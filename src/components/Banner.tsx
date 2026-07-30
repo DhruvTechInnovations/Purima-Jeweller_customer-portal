@@ -24,19 +24,19 @@ export default function Banner() {
   if (!isVisible) return null;
 
   // Extract gold rate values safely
-  const goldPrice24K1 = goldData?.data?.[0]?.price;
+  console.log(goldData?.data)
+  const goldPrice24K1 = goldData?.data?.gold_24k;
   console.log("goldPrice24K1", typeof (goldPrice24K1))
   const goldPrice24K = Math.round(goldPrice24K1).toLocaleString('en-In')
   console.log("goldPrice24K", typeof (goldPrice24K))
-  const goldPrice22K = goldPrice24K1
-    ? Math.round(goldPrice24K1 * (22 / 24)).toLocaleString("en-IN")
-    : null;
+  const goldPrice22K = Number(goldData?.data?.gold_22k).toLocaleString('en-In')
+  const silverPrice = Number(goldData?.data?.silver)
   // Create announcement items for the scrolling ticker
   const announcements = [
     {
       icon: <TrendingUp className="w-4 h-4 text-[var(--brand-gold-1)] animate-pulse" />,
       text: goldPrice24K
-        ? `Live Gold Rates Today - 24K: ₹${goldPrice24K}/g | 22K: ₹${goldPrice22K}/g`
+        ? `Live Gold Rates Today - 24K: ₹${goldPrice24K}/gm | 22K: ₹${goldPrice22K}/gm | Silver: ₹${silverPrice}/10gm`
         : "Loading Live Gold Rates...",
     },
     {

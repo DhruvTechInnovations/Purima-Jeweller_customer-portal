@@ -100,9 +100,9 @@ export default function Blog() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[var(--brand-ivory)] to-white">
+    <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-20">
+      <section className="bg-[var(--brand-maroon)] text-white py-20 mb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="  font-bold text-5xl lg:text-6xl mb-6">
             Blog & Jewellery Care

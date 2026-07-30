@@ -1,571 +1,568 @@
-"use client"
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Crown,
-  Gem,
-  Sparkles,
-  ShieldCheck
-} from "lucide-react";
-
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card";
-
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import {
-
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-
-} from "@/components/ui/dialog";
-
-import { Badge } from "@/components/ui/badge";
-
-import { CheckCircle2 } from "lucide-react";
-
-const collections = [
-  {
-    id: "classic",
-    title: "Classic Collection",
-    subtitle: "Start Your Golden Journey",
-    icon: ShieldCheck,
-    color:
-      "from-amber-50 to-yellow-100",
-
-    amount:
-      "₹5,000 - ₹20,000",
-
-    description:
-      "Perfect for first-time jewellery savings with flexible monthly plans.",
-
-    schemes: [
-      {
-        amount: "₹5,000",
-        name: "Easy Gold Scheme",
-      },
-      {
-        amount: "₹10,000",
-        name: "Swarna Wings Scheme",
-      },
-      {
-        amount: "₹15,000",
-        name: "Swarna Sanchay Scheme",
-      },
-      {
-        amount: "₹20,000",
-        name: "Swarna Labh Scheme",
-      },
-    ],
-  },
-
-  {
-    id: "royal",
-    featured: true,
-
-    title: "Premium Collection",
-
-    subtitle:
-      "Our Most Popular Plans",
-
-    icon: Crown,
-
-    color:
-      "from-[var(--brand-maroon)] to-[#7d3f4c]",
-
-    amount:
-      "₹25,000 - ₹50,000",
-
-    description:
-      "Designed for families, weddings and premium jewellery purchases.",
-
-    schemes: [
+// "use client"
+// import { motion } from "framer-motion";
+// import {
+//   ArrowRight,
+//   Crown,
+//   Gem,
+//   Sparkles,
+//   ShieldCheck
+// } from "lucide-react";
+
+// import {
+//   Card,
+//   CardContent,
+// } from "@/components/ui/card";
+
+// import { Button } from "@/components/ui/button";
+// import { useState } from "react";
+// import {
+
+//   Dialog,
+//   DialogContent,
+//   DialogHeader,
+//   DialogTitle,
+//   DialogDescription,
+
+// } from "@/components/ui/dialog";
+
+// import { Badge } from "@/components/ui/badge";
+
+// import { CheckCircle2 } from "lucide-react";
+
+// const collections = [
+//   {
+//     id: "classic",
+//     title: "Classic Collection",
+//     subtitle: "Start Your Golden Journey",
+//     icon: ShieldCheck,
+//     color:
+//       "from-amber-50 to-yellow-100",
+
+//     amount:
+//       "₹5,000 - ₹20,000",
+
+//     description:
+//       "Perfect for first-time jewellery savings with flexible monthly plans.",
+
+//     schemes: [
+//       {
+//         amount: "₹5,000",
+//         name: "Easy Gold Scheme",
+//       },
+//       {
+//         amount: "₹10,000",
+//         name: "Swarna Wings Scheme",
+//       },
+//       {
+//         amount: "₹15,000",
+//         name: "Swarna Sanchay Scheme",
+//       },
+//       {
+//         amount: "₹20,000",
+//         name: "Swarna Labh Scheme",
+//       },
+//     ],
+//   },
+
+//   {
+//     id: "royal",
+//     featured: true,
+
+//     title: "Premium Collection",
+
+//     subtitle:
+//       "Our Most Popular Plans",
+
+//     icon: Crown,
+
+//     color:
+//       "from-[var(--brand-maroon)] to-[#7d3f4c]",
+
+//     amount:
+//       "₹25,000 - ₹50,000",
+
+//     description:
+//       "Designed for families, weddings and premium jewellery purchases.",
+
+//     schemes: [
 
-      {
-        amount: "₹25,000",
-        name: "Swarna Saheli Scheme",
-      },
+//       {
+//         amount: "₹25,000",
+//         name: "Swarna Saheli Scheme",
+//       },
 
-      {
-        amount: "₹30,000",
-        name: "Swarna Bhavishya Scheme",
-      },
+//       {
+//         amount: "₹30,000",
+//         name: "Swarna Bhavishya Scheme",
+//       },
 
-      {
-        amount: "₹35,000",
-        name: "Swarna Laxmi Scheme",
-      },
+//       {
+//         amount: "₹35,000",
+//         name: "Swarna Laxmi Scheme",
+//       },
 
-      {
-        amount: "₹40,000",
-        name: "Swarna Kalash Scheme",
-      },
+//       {
+//         amount: "₹40,000",
+//         name: "Swarna Kalash Scheme",
+//       },
 
-      {
-        amount: "₹45,000",
-        name: "Dhanalaxmi Scheme",
-      },
+//       {
+//         amount: "₹45,000",
+//         name: "Dhanalaxmi Scheme",
+//       },
 
-      {
-        amount: "₹50,000",
-        name: "Maha Swarna Samriddhi",
-      },
+//       {
+//         amount: "₹50,000",
+//         name: "Maha Swarna Samriddhi",
+//       },
 
-    ],
-  },
+//     ],
+//   },
 
-  {
-    id: "signature",
+//   {
+//     id: "signature",
 
-    title: "Elite Collection",
+//     title: "Elite Collection",
 
-    subtitle:
-      "Exclusive Investment",
+//     subtitle:
+//       "Exclusive Investment",
 
-    icon: Gem,
+//     icon: Gem,
 
-    color:
-      "from-gray-900 to-black",
+//     color:
+//       "from-gray-900 to-black",
 
-    amount:
-      "₹1,00,000",
+//     amount:
+//       "₹1,00,000",
 
-    description:
-      "An exclusive collection crafted for premium jewellery investments.",
+//     description:
+//       "An exclusive collection crafted for premium jewellery investments.",
 
-    schemes: [
-      {
-        amount: "₹1,00,000",
-        name: "Kanak Swarna Samriddhi",
-      }
-    ]
-  }
+//     schemes: [
+//       {
+//         amount: "₹1,00,000",
+//         name: "Kanak Swarna Samriddhi",
+//       }
+//     ]
+//   }
 
-];
+// ];
 
-export default function SavingsCollections() {
-  const [selectedCollection, setSelectedCollection] = useState<any>(null);
+// export default function SavingsCollections() {
+//   const [selectedCollection, setSelectedCollection] = useState<any>(null);
 
-  return (
-    <div>
+//   return (
+//     <div>
 
-      <section className="py-10 bg-background">
+//       <section className="py-10 bg-background">
 
-        <div className="container mx-auto px-6">
+//         <div className="container mx-auto px-6">
 
-          <motion.div
+//           <motion.div
 
-            initial={{
-              opacity: 0,
-              y: 40
-            }}
+//             initial={{
+//               opacity: 0,
+//               y: 40
+//             }}
 
-            whileInView={{
-              opacity: 1,
-              y: 0
-            }}
+//             whileInView={{
+//               opacity: 1,
+//               y: 0
+//             }}
 
-            transition={{
-              duration: .8
-            }}
+//             transition={{
+//               duration: .8
+//             }}
 
-            viewport={{
-              once: true
-            }}
+//             viewport={{
+//               once: true
+//             }}
 
-            className="text-center max-w-3xl mx-auto mb-6"
+//             className="text-center max-w-3xl mx-auto mb-6"
 
-          >
+//           >
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-gold-1)]/30 bg-[var(--brand-gold-1)]/10 px-5 py-2 text-sm text-primary mb-5">
+//             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-gold-1)]/30 bg-[var(--brand-gold-1)]/10 px-5 py-2 text-sm text-primary mb-5">
 
-              <Sparkles
-                className="w-4 h-4" />
+//               <Sparkles
+//                 className="w-4 h-4" />
 
-              Gold Savings Collections
+//               Gold Savings Collections
 
-            </div>
+//             </div>
 
-            <h2 className="text-5xl font-bold text-primary">
+//             <h2 className="text-5xl font-bold text-primary">
 
-              Build Your Dream
-              <span className="text-[var(--brand-gold-1)]">
-                {" "}Jewellery Collection
-              </span>
+//               Every Dream Begins with
+//               <span className="text-[var(--brand-gold-1)]">
+//                 {" "}One Monthly Saving....
+//               </span>
 
-            </h2>
+//             </h2>
 
-            <p className="mt-6 text-muted-foreground text-lg leading-8">
+//             <p className="mt-6 text-muted-foreground text-lg leading-8">
 
-              Choose a savings collection that matches your aspirations.
-              Whether you're beginning your journey or planning for life's most
-              special moments, every collection is designed to help you own
-              timeless jewellery with ease.
+//               Choose a savings plan crafted around your aspirations, from your first gold purchase to your dream bridal collection.
 
-            </p>
+//             </p>
 
-          </motion.div>
+//           </motion.div>
 
-          <div className="grid gap-8 lg:grid-cols-3 overflow-auto">
+//           <div className="grid gap-8 lg:grid-cols-3 overflow-auto">
 
-            {
+//             {
 
-              collections.map((collection, index) => {
+//               collections.map((collection, index) => {
 
-                const Icon = collection.icon;
+//                 const Icon = collection.icon;
 
-                return (
+//                 return (
 
-                  <motion.div
+//                   <motion.div
 
-                    key={collection.id}
+//                     key={collection.id}
 
-                    initial={{
-                      opacity: 0,
-                      y: 50
-                    }}
+//                     initial={{
+//                       opacity: 0,
+//                       y: 50
+//                     }}
 
-                    whileInView={{
-                      opacity: 1,
-                      y: 0
-                    }}
+//                     whileInView={{
+//                       opacity: 1,
+//                       y: 0
+//                     }}
 
-                    transition={{
-                      delay: index * .15,
-                      duration: .6
-                    }}
+//                     transition={{
+//                       delay: index * .15,
+//                       duration: .6
+//                     }}
 
-                    viewport={{
-                      once: true
-                    }}
+//                     viewport={{
+//                       once: true
+//                     }}
 
-                  >
+//                   >
 
-                    <Card
+//                     <Card
 
-                      className="relative h-full overflow-hidden rounded-3xl border border-[var(--brand-gold-1)]/20 hover:border-[var(--brand-gold-1)] transition-all duration-500 flex flex-col"
+//                       className="relative h-full overflow-hidden rounded-3xl border border-[var(--brand-gold-1)]/20 hover:border-[var(--brand-gold-1)] transition-all duration-500 flex flex-col"
 
-                    >
+//                     >
 
-                      {
-                        collection.featured && (
+//                       {
+//                         collection.featured && (
 
-                          <div className="absolute top-5 right-5 rounded-full bg-[var(--brand-gold-1)] text-[var(--brand-maroon)] px-4 py-1 text-xs font-semibold">
+//                           <div className="absolute top-5 right-5 rounded-full bg-[var(--brand-gold-1)] text-[var(--brand-maroon)] px-4 py-1 text-xs font-semibold">
 
-                            MOST POPULAR
+//                             MOST POPULAR
 
-                          </div>
+//                           </div>
 
-                        )
+//                         )
 
-                      }
+//                       }
 
-                      <div
+//                       <div
 
-                        className={`h-2 bg-gradient-to-r ${collection.color}`}
+//                         className={`h-2 bg-gradient-to-r ${collection.color}`}
 
-                      />
+//                       />
 
-                      <CardContent className="p-8 flex flex-col flex-1">
+//                       <CardContent className="p-8 flex flex-col flex-1">
 
-                        {/* <div className="w-16 h-16 rounded-2xl bg-[var(--brand-gold-1)]/10 flex items-center justify-center mb-6">
+//                         {/* <div className="w-16 h-16 rounded-2xl bg-[var(--brand-gold-1)]/10 flex items-center justify-center mb-6">
 
-                        <Icon
+//                         <Icon
 
-                          className="w-8 h-8 text-[var(--brand-gold-1)]"
+//                           className="w-8 h-8 text-[var(--brand-gold-1)]"
 
-                        />
+//                         />
 
-                      </div> */}
+//                       </div> */}
 
-                        <h3 className="text-3xl text-primary mb-2">
+//                         <h3 className="text-3xl text-primary mb-2">
 
-                          {collection.title}
+//                           {collection.title}
 
-                        </h3>
+//                         </h3>
 
-                        <p className="text-[var(--brand-gold-1)] font-medium mb-4">
+//                         <p className="text-[var(--brand-gold-1)] font-medium mb-4">
 
-                          {collection.subtitle}
+//                           {collection.subtitle}
 
-                        </p>
+//                         </p>
 
-                        <div className="text-4xl font-bold text-primary mb-6">
+//                         <div className="text-4xl font-bold text-primary mb-6">
 
-                          {collection.amount}
+//                           {collection.amount}
 
-                        </div>
+//                         </div>
 
-                        <p className="text-muted-foreground leading-7 mb-8">
+//                         <p className="text-muted-foreground leading-7 mb-8">
 
-                          {collection.description}
+//                           {collection.description}
 
-                        </p>
+//                         </p>
 
-                        <div className="space-y-3 mb-8 flex-1">
+//                         <div className="space-y-3 mb-8 flex-1">
 
-                          {
+//                           {
 
-                            collection.schemes.map((scheme) => (
+//                             collection.schemes.map((scheme) => (
 
-                              <div
+//                               <div
 
-                                key={scheme.name}
+//                                 key={scheme.name}
 
-                                className="flex justify-between text-sm"
+//                                 className="flex justify-between text-sm"
 
-                              >
+//                               >
 
-                                <span>
+//                                 <span>
 
-                                  {scheme.name}
+//                                   {scheme.name}
 
-                                </span>
+//                                 </span>
 
-                                <span className="font-semibold">
+//                                 <span className="font-semibold">
 
-                                  {scheme.amount}
+//                                   {scheme.amount}
 
-                                </span>
+//                                 </span>
 
-                              </div>
+//                               </div>
 
-                            ))
+//                             ))
 
-                          }
+//                           }
 
-                        </div>
+//                         </div>
 
-                        <Button
+//                         <Button
 
-                          className="w-full rounded-full bg-primary hover:bg-primary/90 cursor-pointer"
-                          onClick={() =>
+//                           className="w-full rounded-full bg-primary hover:bg-primary/90 cursor-pointer"
+//                           onClick={() =>
 
-                            setSelectedCollection(collection)}
+//                             setSelectedCollection(collection)}
 
-                        >
+//                         >
 
-                          Explore Plans
+//                           Explore Plans
 
-                          <ArrowRight className="ml-2 w-4 h-4" />
+//                           <ArrowRight className="ml-2 w-4 h-4" />
 
-                        </Button>
+//                         </Button>
 
-                      </CardContent>
+//                       </CardContent>
 
-                    </Card>
+//                     </Card>
 
-                  </motion.div>
+//                   </motion.div>
 
-                )
+//                 )
 
-              })
+//               })
 
-            }
+//             }
 
-          </div>
+//           </div>
 
-        </div>
+//         </div>
 
-      </section>
-      <Dialog
+//       </section>
+//       <Dialog
 
-        open={!!selectedCollection}
+//         open={!!selectedCollection}
 
-        onOpenChange={(open) => {
+//         onOpenChange={(open) => {
 
-          if (!open) {
+//           if (!open) {
 
-            setSelectedCollection(null)
+//             setSelectedCollection(null)
 
-          }
+//           }
 
-        }}
+//         }}
 
-      >
+//       >
 
-        <DialogContent className="rounded-3xl border border-[var(--brand-gold-1)]/30 w-full md:max-w-6xl h-[80vh] overflow-y-auto">
+//         <DialogContent className="rounded-3xl border border-[var(--brand-gold-1)]/30 w-full md:max-w-6xl h-[80vh] overflow-y-auto">
 
-          {
+//           {
 
-            selectedCollection && (
+//             selectedCollection && (
 
-              <>
+//               <>
 
-                <DialogHeader>
+//                 <DialogHeader>
 
-                  <div className="flex justify-center mb-5">
+//                   <div className="flex justify-center mb-5">
 
-                    <div className="h-20 w-20 rounded-full bg-[var(--brand-gold-1)]/10 flex items-center justify-center">
+//                     <div className="h-20 w-20 rounded-full bg-[var(--brand-gold-1)]/10 flex items-center justify-center">
 
-                      <selectedCollection.icon
+//                       <selectedCollection.icon
 
-                        className="w-10 h-10 text-[var(--brand-gold-1)]"
+//                         className="w-10 h-10 text-[var(--brand-gold-1)]"
 
-                      />
+//                       />
 
-                    </div>
+//                     </div>
 
-                  </div>
+//                   </div>
 
-                  <DialogTitle className="text-center text-4xl text-primary">
+//                   <DialogTitle className="text-center text-4xl text-primary">
 
-                    {selectedCollection.title}
+//                     {selectedCollection.title}
 
-                  </DialogTitle>
+//                   </DialogTitle>
 
-                  <DialogDescription className="text-center text-lg">
+//                   <DialogDescription className="text-center text-lg">
 
-                    {selectedCollection.description}
+//                     {selectedCollection.description}
 
-                  </DialogDescription>
+//                   </DialogDescription>
 
-                </DialogHeader>
+//                 </DialogHeader>
 
-                <div className="my-8">
+//                 <div className="my-8">
 
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+//                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
-                    {
+//                     {
 
-                      selectedCollection.schemes.map((scheme: any) => (
+//                       selectedCollection.schemes.map((scheme: any) => (
 
-                        <div
+//                         <div
 
-                          key={scheme.name}
+//                           key={scheme.name}
 
-                          className="rounded-xl border border-border p-5 flex flex-col justify-between items-center gap-4 hover:border-[var(--brand-gold-1)] transition"
+//                           className="rounded-xl border border-border p-5 flex flex-col justify-between items-center gap-4 hover:border-[var(--brand-gold-1)] transition"
 
-                        >
+//                         >
 
-                          <div>
+//                           <div>
 
-                            <h4 className="font-semibold">
+//                             <h4 className="font-semibold">
 
-                              {scheme.name}
+//                               {scheme.name}
 
-                            </h4>
+//                             </h4>
 
-                            {/* <p className="text-muted-foreground">
+//                             {/* <p className="text-muted-foreground">
 
-                              Monthly Savings Plan
+//                               Monthly Savings Plan
 
-                            </p> */}
+//                             </p> */}
 
-                          </div>
+//                           </div>
 
-                          <Badge
+//                           <Badge
 
-                            className="text-lg px-5 py-2 bg-[var(--brand-gold-1)] text-primary cursor-pointer"
+//                             className="text-lg px-5 py-2 bg-[var(--brand-gold-1)] text-primary cursor-pointer"
 
-                          >
+//                           >
 
-                            {scheme.amount}
+//                             {scheme.amount}
 
-                          </Badge>
+//                           </Badge>
 
-                        </div>
+//                         </div>
 
-                      ))
+//                       ))
 
-                    }
+//                     }
 
-                  </div>
+//                   </div>
 
-                </div>
+//                 </div>
 
-                <div className="rounded-2xl bg-muted p-8">
+//                 <div className="rounded-2xl bg-muted p-8">
 
-                  <h3 className="text-2xl text-primary mb-5">
+//                   <h3 className="text-2xl text-primary mb-5">
 
-                    Benefits Included
+//                     Benefits Included
 
-                  </h3>
+//                   </h3>
 
-                  <div className="grid md:grid-cols-2 gap-4">
+//                   <div className="grid md:grid-cols-2 gap-4">
 
-                    {
+//                     {
 
-                      [
+//                       [
 
-                        "11 Monthly Installments",
+//                         "11 Monthly Installments",
 
-                        "12th Installment Benefit*",
+//                         "12th Installment Benefit*",
 
-                        "Hallmarked Jewellery",
+//                         "Hallmarked Jewellery",
 
-                        "Flexible Redemption",
+//                         "Flexible Redemption",
 
-                        "Trusted Family Jewellery",
+//                         "Trusted Family Jewellery",
 
-                        "Premium Customer Assistance"
+//                         "Premium Customer Assistance"
 
-                      ].map((item) => (
+//                       ].map((item) => (
 
-                        <div
+//                         <div
 
-                          key={item}
+//                           key={item}
 
-                          className="flex items-center gap-3"
+//                           className="flex items-center gap-3"
 
-                        >
+//                         >
 
-                          <CheckCircle2
+//                           <CheckCircle2
 
-                            className="h-5 w-5 text-[var(--brand-gold-1)]"
+//                             className="h-5 w-5 text-[var(--brand-gold-1)]"
 
-                          />
+//                           />
 
-                          <span>
+//                           <span>
 
-                            {item}
+//                             {item}
 
-                          </span>
+//                           </span>
 
-                        </div>
+//                         </div>
 
-                      ))
+//                       ))
 
-                    }
+//                     }
 
-                  </div>
+//                   </div>
 
-                </div>
+//                 </div>
 
-                <div className="mt-8 flex justify-center">
+//                 <div className="mt-8 flex justify-center">
 
-                  <Button
+//                   <Button
 
-                    size="lg"
+//                     size="lg"
 
-                    className="rounded-full px-10"
+//                     className="rounded-full px-10"
 
-                  >
+//                   >
 
-                    Enroll Now
+//                     Enroll Now
 
-                  </Button>
+//                   </Button>
 
-                </div>
+//                 </div>
 
-              </>
+//               </>
 
-            )
+//             )
 
-          }
+//           }
 
-        </DialogContent>
+//         </DialogContent>
 
-      </Dialog>
-    </div>
+//       </Dialog>
+//     </div>
 
 
 
-  )
+//   )
 
-}
+// }

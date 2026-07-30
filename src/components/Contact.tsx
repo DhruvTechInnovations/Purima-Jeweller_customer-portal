@@ -2,6 +2,7 @@
 
 import { Mail, Phone, MapPin, Send, MessageCircle, Clock } from 'lucide-react';
 import { useState } from 'react';
+import WhatsAppIcon from './Whatsapp';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -28,16 +29,16 @@ export default function Contact() {
       icon: Phone,
       title: 'Call Us',
       description: 'Mon-Sun: 10 AM - 10 PM',
-      value: '+91 98765 43210',
-      action: 'tel:+919876543210',
+      value: '+91 9849760254',
+      action: 'tel:+919849760254',
       color: 'from-green-400 to-emerald-400',
     },
     {
-      icon: MessageCircle,
+      icon: WhatsAppIcon,
       title: 'WhatsApp',
       description: 'Get instant support',
       value: 'Chat with us',
-      action: 'https://wa.me/919876543210',
+      action: 'https://wa.me/919849760254',
       color: 'from-green-500 to-green-600',
     },
     {
@@ -51,9 +52,9 @@ export default function Contact() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[var(--brand-ivory)] to-white">
+    <div className="min-h-screen ">
       {/* Header */}
-      <section className="py-20">
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="font-semibold text-5xl lg:text-6xl mb-6">
             Get in Touch
@@ -77,7 +78,7 @@ export default function Contact() {
                 className="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 group"
               >
                 <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${method.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                  <method.icon className="w-7 h-7 text-white" />
+                  <method.icon className="w-7 h-7" />
                 </div>
                 <h3 className="font-semibold text-xl text-[var(--brand-maroon)] mb-2">
                   {method.title}
@@ -95,7 +96,7 @@ export default function Contact() {
       </section>
 
       {/* Contact Form & Info */}
-      <section className="py-20">
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Contact Form */}
@@ -192,7 +193,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all flex items-center justify-center group"
+                  className="w-full bg-[var(--brand-maroon)] text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all flex items-center justify-center group"
                 >
                   Send Message
                   <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -200,10 +201,10 @@ export default function Contact() {
               </form>
 
               {/* WhatsApp CTA */}
-              <div className="mt-8 bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-6 text-white">
+              <div className="mt-8 rounded-2xl p-6 text-white bg-[var(--brand-maroon)]">
                 <div className="flex items-center space-x-4">
                   <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MessageCircle className="w-7 h-7" />
+                    <WhatsAppIcon className="w-7 h-7" />
                   </div>
                   <div className="flex-1">
                     <h3 className="font-semibold text-xl mb-1">
@@ -214,7 +215,7 @@ export default function Contact() {
                     </p>
                   </div>
                   <a
-                    href="https://wa.me/919876543210"
+                    href="https://wa.me/919849760254"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-white text-green-600 px-6 py-3 rounded-xl font-semibold hover:bg-green-50 transition-colors whitespace-nowrap"
@@ -229,7 +230,7 @@ export default function Contact() {
             <div className="space-y-8">
               <div>
                 <h2 className="font-semibold text-4xl text-[var(--brand-maroon)] mb-6">
-                  Visit Our Flagship Store
+                  Visit Our Store
                 </h2>
                 <div className="bg-white rounded-2xl p-8 shadow-xl space-y-6">
                   <div className="flex items-start space-x-4">
@@ -240,7 +241,7 @@ export default function Contact() {
                       <h3 className="font-semibold text-[var(--brand-maroon)] mb-2">Address</h3>
                       <p className="text-[var(--brand-maroon)]/70">
                         21-6-400 Ghanshi Bazar, Jhula, Near High Court<br />
-                        Hyderabad, Telangana, Maharashtra, India
+                        Hyderabad, Telangana, India
                       </p>
                     </div>
                   </div>
@@ -252,7 +253,7 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold text-[var(--brand-maroon)] mb-2">Phone</h3>
                       <a href="tel:+919876543210" className="text-[var(--brand-maroon)]/70 hover:text-[var(--brand-maroon)] transition-colors">
-                        +91 98765 43210
+                        +91 9849760254
                       </a>
                     </div>
                   </div>

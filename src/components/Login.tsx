@@ -1,28 +1,99 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Mail, Lock, Smartphone, ArrowRight } from 'lucide-react';
+import { useAuth } from "@/providers/AuthProvider";
+import { authService } from "@/services/authService";
 
-export default function Login() {
+function LoginContent() {
   const [loginMethod, setLoginMethod] = useState<'password' | 'otp'>('password');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const handlePasswordLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const { login } = useAuth();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnTo = searchParams.get('returnTo');
+
+  const handleLoginSuccess = (token: string, userData?: any) => {
+    login(token, userData);
+    if (returnTo) {
+      router.push(decodeURIComponent(returnTo));
+    } else {
+      router.push("/");
+    }
   };
 
-  const handleOtpRequest = (e: React.FormEvent) => {
+  const handlePasswordLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setOtpSent(true);
+    setError('');
+    setLoading(true);
+    try {
+      const data = await authService.login({ email, password });
+      const accessToken = data.accessToken || data.token;
+      if (!accessToken) {
+        setError('Login failed. Please check your credentials.');
+        return;
+      }
+      handleLoginSuccess(accessToken, data.user);
+    } catch (err: any) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        'Invalid email or password. Please try again.';
+      setError(msg);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleOtpLogin = (e: React.FormEvent) => {
+  const handleOtpRequest = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      // Trigger OTP send from backend
+      await authService.login({ email });
+      // setOtpSent(true);
+    } catch (err: any) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        'Failed to send OTP. Please try again.';
+      setError(msg);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleOtpLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      const data = await authService.login({ phone, otp });
+      const accessToken = data.accessToken || data.token;
+      if (!accessToken) {
+        setError('OTP verification failed. Please try again.');
+        return;
+      }
+      handleLoginSuccess(accessToken, data.user);
+    } catch (err: any) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        'Invalid OTP. Please try again.';
+      setError(msg);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -37,8 +108,13 @@ export default function Login() {
             Welcome Back
           </h1>
           <p className="text-[var(--brand-maroon)]/70">
-            Sign in to access your account
+            Sign in to access your Purnima account
           </p>
+          {returnTo && (
+            <p className="text-xs text-[var(--brand-gold-1)] font-semibold mt-2 bg-[var(--brand-maroon)] px-3 py-1 rounded-full inline-block">
+              Login to continue your previous action
+            </p>
+          )}
         </div>
 
         {/* Login Card */}
@@ -47,25 +123,29 @@ export default function Login() {
           <div className="flex items-center bg-[var(--brand-ivory)]/50 rounded-xl p-1 mb-8">
             <button
               onClick={() => setLoginMethod('password')}
-              className={`flex-1 py-3 rounded-lg font-semibold transition-all ${
-                loginMethod === 'password'
-                  ? 'bg-white text-[var(--brand-maroon)] shadow-md'
-                  : 'text-[var(--brand-maroon)]/60'
-              }`}
+              className={`flex-1 py-3 rounded-lg font-semibold transition-all ${loginMethod === 'password'
+                ? 'bg-white text-[var(--brand-maroon)] shadow-md'
+                : 'text-[var(--brand-maroon)]/60'
+                }`}
             >
               Password
             </button>
             <button
               onClick={() => setLoginMethod('otp')}
-              className={`flex-1 py-3 rounded-lg font-semibold transition-all ${
-                loginMethod === 'otp'
-                  ? 'bg-white text-[var(--brand-maroon)] shadow-md'
-                  : 'text-[var(--brand-maroon)]/60'
-              }`}
+              className={`flex-1 py-3 rounded-lg font-semibold transition-all ${loginMethod === 'otp'
+                ? 'bg-white text-[var(--brand-maroon)] shadow-md'
+                : 'text-[var(--brand-maroon)]/60'
+                }`}
             >
               OTP
             </button>
           </div>
+
+          {error && (
+            <div className="mb-4 p-3 rounded-xl bg-red-50 text-red-600 text-xs font-semibold text-center border border-red-200">
+              {error}
+            </div>
+          )}
 
           {/* Password Login Form */}
           {loginMethod === 'password' && (
@@ -112,16 +192,17 @@ export default function Login() {
                   />
                   <span className="text-sm text-[var(--brand-maroon)]/70">Remember me</span>
                 </label>
-                <a href="#" className="text-sm text-[var(--brand-maroon)] font-semibold hover:text-[var(--brand-gold-1)] transition-colors">
+                <Link href="/forgot-password" className="text-sm text-[var(--brand-maroon)] font-semibold hover:text-[var(--brand-gold-1)] transition-colors">
                   Forgot Password?
-                </a>
+                </Link>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all flex items-center justify-center group"
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all flex items-center justify-center group disabled:opacity-60 cursor-pointer"
               >
-                Sign In
+                {loading ? "Signing in..." : "Sign In"}
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
@@ -151,9 +232,10 @@ export default function Login() {
 
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all"
+                    disabled={loading}
+                    className="w-full bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all cursor-pointer disabled:opacity-60"
                   >
-                    Send OTP
+                    {loading ? 'Sending...' : 'Send OTP'}
                   </button>
                 </form>
               ) : (
@@ -178,16 +260,16 @@ export default function Login() {
 
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all flex items-center justify-center group"
+                    className="w-full bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all flex items-center justify-center group cursor-pointer"
                   >
-                    Verify & Sign In
+                    Verify &amp; Sign In
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setOtpSent(false)}
-                    className="w-full text-[var(--brand-maroon)] font-semibold hover:text-[var(--brand-gold-1)] transition-colors"
+                    className="w-full text-[var(--brand-maroon)] font-semibold hover:text-[var(--brand-gold-1)] transition-colors cursor-pointer"
                   >
                     Change Number
                   </button>
@@ -210,23 +292,21 @@ export default function Login() {
 
           {/* Register Link */}
           <Link
-            href="/register"
+            href={`/register${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`}
             className="block w-full text-center py-4 border-2 border-[var(--brand-gold-1)] text-[var(--brand-maroon)] rounded-xl font-semibold hover:bg-[var(--brand-gold-1)]/10 transition-all"
           >
             Create New Account
           </Link>
         </div>
-
-        {/* App Download Note */}
-        <div className="mt-8 text-center">
-          <p className="text-sm text-[var(--brand-maroon)]/60 mb-3">
-            Same credentials work on our mobile app
-          </p>
-          <button className="text-[var(--brand-maroon)] font-semibold hover:text-[var(--brand-gold-1)] transition-colors text-sm">
-            Download Mobile App →
-          </button>
-        </div>
       </div>
     </div>
+  );
+}
+
+export default function Login() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-[var(--brand-maroon)]">Loading...</div>}>
+      <LoginContent />
+    </Suspense>
   );
 }

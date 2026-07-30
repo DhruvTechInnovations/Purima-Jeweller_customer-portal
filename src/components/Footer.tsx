@@ -17,7 +17,6 @@ export default function Footer() {
     { name: "About Us", path: "/about" },
     { name: "Our Collections", path: "/catalogue" },
     { name: "Gold Schemes", path: "/schemes" },
-    { name: "Store Locator", path: "/stores" },
     { name: "Blog & Tips", path: "/blog" },
   ];
 
@@ -124,19 +123,19 @@ export default function Footer() {
               <li className="flex items-center space-x-3 text-white/80">
                 <Phone className="w-5 h-5 flex-shrink-0" />
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+919849760254"
                   className="hover:text-[var(--brand-gold-1)] transition-colors"
                 >
-                  +91 98765 43210
+                  +91 9849760254
                 </a>
               </li>
               <li className="flex items-center space-x-3 text-white/80">
                 <Mail className="w-5 h-5 flex-shrink-0" />
                 <a
-                  href="mailto:contact@purnimajewellers.com"
+                  href="mailto:contact@purnimajeweller.com"
                   className="hover:text-[var(--brand-gold-1)] transition-colors"
                 >
-                  contact@purnimajewellers.com
+                  contact@purnimajeweller.com
                 </a>
               </li>
             </ul>

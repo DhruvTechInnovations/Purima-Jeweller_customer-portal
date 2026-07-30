@@ -12,12 +12,9 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 export default function About() {
   const milestones = [
-    { year: "1985", event: "Founded in Mumbai" },
-    { year: "1995", event: "Opened 5th store" },
-    { year: "2005", event: "Introduced Gold Schemes" },
-    { year: "2015", event: "Launched mobile app" },
-    { year: "2020", event: "50,000+ happy customers" },
-    { year: "2026", event: "Digital-first experience" },
+    { year: "1998", event: "Started as a CraftsMan" },
+    { year: "2010", event: "Started Business B2B" },
+    { year: "2026", event: "Launched B2C Business" },
   ];
 
   const values = [
@@ -54,34 +51,24 @@ export default function About() {
 
   const team = [
     {
-      name: "Mr. Jagath Reddy",
-      role: "Founder & CEO",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop",
-    },
-    {
-      name: "Mr. Vineeth Reddy",
-      role: "Design Director",
-      image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop",
-    },
-    {
-      name: "Mr. Hanuman Reddy",
-      role: "Operations Head",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop",
+      name: "Mr. Sonai Ghosh",
+      role: "Founder",
+      image: "/images/purnima_founder.jpeg",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[var(--brand-ivory)] to-white">
+    <div className="min-h-screen to-white">
       {/* Hero Section */}
-      <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
+      <section className="relative py-10 overflow-hidden">
+        {/* <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')]"></div>
-        </div>
+        </div> */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="  font-semibold text-5xl lg:text-7xl mb-6">
+          <h1 className="font-semibold text-5xl lg:text-7xl mb-4">
             Our Story
           </h1>
-          <p className="text-xl lg:text-2xl text-[var(--brand-maroon)]/90 max-w-3xl mx-auto">
+          <p className="text-xl lg:text-2xl text-[var(--brand-maroon)] max-w-3xl mx-auto">
             Four decades of excellence, trust, and timeless
             elegance
           </p>
@@ -89,7 +76,7 @@ export default function About() {
       </section>
 
       {/* Story Section */}
-      <section className="py-20">
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
@@ -103,10 +90,10 @@ export default function About() {
               <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-[var(--brand-gold-1)]/20 rounded-full blur-3xl -z-10"></div>
             </div>
             <div className="space-y-6">
-              <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)]">
+              <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] leading-tight">
                 Legacy of Trust Since 1985
               </h2>
-              <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
+              <p className="text-lg text-black leading-relaxed">
                 What began as a small family business in the
                 heart of Mumbai has grown into one of India's
                 most trusted jewellery brands. For over three
@@ -114,14 +101,14 @@ export default function About() {
                 celebrating life's precious milestones with our
                 customers.
               </p>
-              <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
+              <p className="text-lg text-black leading-relaxed">
                 Our journey is built on unwavering commitment to
                 quality, transparency, and customer
                 satisfaction. Every piece of jewellery that
                 leaves our showroom carries with it our promise
                 of excellence and authenticity.
               </p>
-              <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
+              <p className="text-lg text-black leading-relaxed">
                 Today, we're proud to serve over 50,000
                 families, combining traditional craftsmanship
                 with modern fintech solutions to make gold
@@ -133,35 +120,37 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="py-20 bg-white">
+      <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
+            <h2 className="font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
               Our Journey
             </h2>
             <p className="text-xl text-[var(--brand-maroon)]/70">
               Key milestones in our story
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-            {milestones.map((milestone, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-20 h-20 bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/80 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
-                  <span className="  font-bold text-xl text-[var(--brand-gold-1)]">
-                    {milestone.year}
-                  </span>
+          <div className="flex justify-center">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[200px_200px_200px] justify-center gap-2 ">
+              {milestones.map((milestone, index) => (
+                <div key={index} className="text-center group">
+                  <div className="w-20 h-20 bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/80 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                    <span className="  font-bold text-xl text-[var(--brand-gold-1)]">
+                      {milestone.year}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[var(--brand-maroon)]/70 font-medium">
+                    {milestone.event}
+                  </p>
                 </div>
-                <p className="text-sm text-[var(--brand-maroon)]/70 font-medium">
-                  {milestone.event}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-[var(--brand-ivory)]">
+      <section className="py-10 bg-[var(--brand-ivory)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
@@ -195,39 +184,74 @@ export default function About() {
       </section>
 
       {/* Leadership Team */}
-      <section className="py-20 bg-white">
+      <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
-              Meet Our Leadership
+              Know About Our Founder
             </h2>
-            <p className="text-xl text-[var(--brand-maroon)]/70">
-              The visionaries behind Purnima Jewellers
+            <p className="text-xl text-black">
+              The visionary behind Purnima Jewellers
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {team.map((member, index) => (
-              <div key={index} className="text-center group">
-                <div className="relative mb-6 mx-auto w-48 h-48">
-                  <div className="w-full h-full rounded-2xl overflow-hidden shadow-xl group-hover:shadow-2xl transition-all">
-                    <ImageWithFallback
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
+          <div>
+            <div className="grid md:grid-cols-[200px_1fr] gap-2 max-w-5xl mx-auto">
+              {team.map((member, index) => (
+                <div key={index} className="text-center group flex flex-col items-center">
+                  <div className="relative mb-6 w-50 h-56">
+                    <div className="w-full h-full rounded-2xl overflow-hidden shadow-xl group-hover:shadow-2xl transition-al">
+                      <ImageWithFallback
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-[var(--brand-gold-1)] px-4 py-2 rounded-lg shadow-lg">
+                      <Users className="w-5 h-5 text-[var(--brand-maroon)]" />
+                    </div>
                   </div>
-                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-[var(--brand-gold-1)] px-4 py-2 rounded-lg shadow-lg">
-                    <Users className="w-5 h-5 text-[var(--brand-maroon)]" />
-                  </div>
+                  <h3 className="  font-semibold text-2xl text-black mb-1">
+                    {member.name}
+                  </h3>
+                  <p className="text-black font-medium">
+                    {member.role}
+                  </p>
                 </div>
-                <h3 className="  font-semibold text-2xl text-[var(--brand-maroon)] mb-2">
-                  {member.name}
-                </h3>
-                <p className="text-[var(--brand-maroon)]/70 font-medium">
-                  {member.role}
-                </p>
+              ))}
+              <div className="rounded-2xl bg-white p-8 shadow-xl border border-[#D4AF37]/20">
+                <h2 className="text-3xl font-serif font-bold text-[#681f31] mb-8">
+                  Founder's Journey
+                </h2>
+
+                <div className="space-y-6 border-l-2 border-[#D4AF37] pl-6">
+                  <div>
+                    <h3 className="font-bold text-xl text-[#681f31]">1998</h3>
+                    <p className="text-black">
+                      Began the journey as an individual jewellery craftsman.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-bold text-xl text-[#681f31]">2010</h3>
+                    <p className="text-black">
+                      Entered the B2B market, creating trusted designs for jewellery retailers.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-bold text-xl text-[#681f31]">2026</h3>
+                    <p className="text-black">
+                      Founded <span className="font-semibold">Purnima Jeweller</span> to bring
+                      exceptional craftsmanship directly to customers with honest pricing.
+                    </p>
+                  </div>
+
+                  <p className="italic text-[#681f31] font-medium pt-2">
+                    "Purnima Jeweller is not complete without your happiness."
+                  </p>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
