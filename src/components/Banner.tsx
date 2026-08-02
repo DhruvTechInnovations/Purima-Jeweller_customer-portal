@@ -12,7 +12,7 @@ export default function Banner() {
   const { data: goldData } = useQuery({
     queryKey: ["gold-price-banner"],
     queryFn: async () => {
-      const res = await axios.get("http://localhost:3002/api/gold-price/get-price", {
+      const res = await axios.get("https://backend.purnimajeweller.com/api/v1/live", {
         withCredentials: true,
       });
       return res.data;
@@ -39,10 +39,10 @@ export default function Banner() {
         ? `Live Gold Rates Today - 24K: ₹${goldPrice24K}/gm | 22K: ₹${goldPrice22K}/gm | Silver: ₹${silverPrice}/10gm`
         : "Loading Live Gold Rates...",
     },
-    {
-      icon: <Percent className="w-4 h-4 text-[var(--brand-gold-1)]" />,
-      text: "Festive Special: Up to 25% OFF on making charges! Code: PURNIMA25",
-    },
+    // {
+    //   icon: <Percent className="w-4 h-4 text-[var(--brand-gold-1)]" />,
+    //   text: "Festive Special: Up to 25% OFF on making charges! Code: PURNIMA25",
+    // },
     // {
     //   icon: <Truck className="w-4 h-4 text-[var(--brand-gold-1)]" />,
     //   text: "Free Insured Home Delivery & Transit Insurance across India",
@@ -54,7 +54,7 @@ export default function Banner() {
   ];
 
   // Repeat items to ensure seamless loop
-  const tickerItems = [...announcements, ...announcements];
+  const tickerItems = [...announcements, ...announcements, ...announcements, ...announcements];
 
   return (
     <div className="sticky top-0 w-full bg-gradient-to-r from-[var(--brand-maroon)] via-[#7d1c37] to-[var(--brand-maroon)] text-white text-xs sm:text-sm py-2.5 px-4 overflow-hidden border-b border-[var(--brand-gold-1)]/20 shadow-md transition-all duration-300 z-50">

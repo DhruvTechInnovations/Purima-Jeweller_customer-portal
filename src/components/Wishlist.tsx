@@ -3,8 +3,8 @@
 import { Heart, X, ShoppingBag, RefreshCw } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-
+import { useEffect, useState } from "react";
+import { wishlistService } from "@/services/wishlistService";
 // Type definition for a wishlist item
 export type WishlistItem = {
   id: number;
@@ -25,18 +25,15 @@ export default function Wishlist() {
   useEffect(() => {
     const fetchWishlist = async () => {
       try {
-        setIsLoading(true)
-        const res = await fetch(`http://localhost:3005/api/v1/wishlist`, {
-          credentials: 'include'
-        });
-        const data = await res.json();
-        console.log(data.data)
-        const paresedData = data.data
+        setIsLoading(true);
+
+        const data = await wishlistService.getWishlist();
+
         if (data.success) {
-          setWishlistItems(paresedData || []);
+          setWishlistItems(data.data || []);
         }
       } catch (err) {
-        console.error('Failed to fetch wishlist', err);
+        console.error("Failed to fetch wishlist", err);
       } finally {
         setIsLoading(false);
       }
@@ -50,14 +47,18 @@ export default function Wishlist() {
       </div>
     )
   }
-  async function handleDelete(id: any): Promise<void> {
-    const res = await fetch(`http://localhost:3005/api/v1/wishlist/toggle/${id}`, {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-    });
-    const data = await res.json();
-    if (data.success) {
-      setWishlistItems(wishlistItems.filter((item: any) => item.id !== id));
+  async function handleDelete(id: number): Promise<void> {
+    try {
+      console.log('in handle delete wishlist', id)
+      const data = await wishlistService.deleteWishlist(id);
+
+      if (data.success) {
+        setWishlistItems((prev) =>
+          prev.filter((item) => item.id !== id)
+        );
+      }
+    } catch (err) {
+      console.error("Failed to remove wishlist item", err);
     }
   }
 

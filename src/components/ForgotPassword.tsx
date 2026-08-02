@@ -38,7 +38,7 @@ export default function ForgotPasswordComponent() {
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="text-center">
           <span className="text-xs font-semibold tracking-widest text-[var(--brand-gold-1)] uppercase">
-            Purnima Jewellers
+            Purnima Jeweller
           </span>
           <h2 className="mt-2 text-3xl font-bold text-[var(--brand-maroon)]">
             Forgot Password?
@@ -104,11 +104,11 @@ export default function ForgotPasswordComponent() {
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Sending Instructions...
+                      Sending Reset Link...
                     </>
                   ) : (
                     <>
-                      Send Reset Instructions <ArrowRight className="w-4 h-4" />
+                      Send Reset Link <ArrowRight className="w-4 h-4" />
                     </>
                   )}
                 </button>

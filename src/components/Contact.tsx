@@ -28,7 +28,7 @@ export default function Contact() {
     {
       icon: Phone,
       title: 'Call Us',
-      description: 'Mon-Sun: 10 AM - 10 PM',
+      description: 'Mon-Sun: 11 AM - 10 PM',
       value: '+91 9849760254',
       action: 'tel:+919849760254',
       color: 'from-green-400 to-emerald-400',
@@ -45,8 +45,8 @@ export default function Contact() {
       icon: Mail,
       title: 'Email Us',
       description: 'We reply within 24 hours',
-      value: 'contact@purnimajewellers.com',
-      action: 'mailto:contact@purnimajewellers.com',
+      value: 'contact@purnimajeweller.com',
+      action: 'mailto:contact@purnimajeweller.com',
       color: 'from-blue-400 to-indigo-400',
     },
   ];
@@ -98,17 +98,17 @@ export default function Contact() {
       {/* Contact Form & Info */}
       <section className="py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="">
             {/* Contact Form */}
             <div>
-              <h2 className="font-semibold text-4xl text-[var(--brand-maroon)] mb-6">
+              {/* <h2 className="font-semibold text-4xl text-[var(--brand-maroon)] mb-6">
                 Send Us a Message
-              </h2>
-              <p className="text-lg text-[var(--brand-maroon)]/70 mb-8">
+              </h2> */}
+              {/* <p className="text-lg text-[var(--brand-maroon)]/70 mb-8">
                 Fill out the form below and we'll get back to you as soon as possible
-              </p>
+              </p> */}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              {/* <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-semibold text-[var(--brand-maroon)] mb-2">
@@ -198,36 +198,36 @@ export default function Contact() {
                   Send Message
                   <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
-              </form>
+              </form> */}
 
               {/* WhatsApp CTA */}
-              <div className="mt-8 rounded-2xl p-6 text-white bg-[var(--brand-maroon)]">
-                <div className="flex items-center space-x-4">
-                  <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center flex-shrink-0">
+              {/* <div className="mt-8 rounded-2xl p-6 text-white bg-[var(--brand-maroon)]">
+                <div className="flex items-center space-x-4"> */}
+              {/* <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center flex-shrink-0">
                     <WhatsAppIcon className="w-7 h-7" />
-                  </div>
-                  <div className="flex-1">
+                  </div> */}
+              {/* <div className="flex-1">
                     <h3 className="font-semibold text-xl mb-1">
                       Need Immediate Help?
                     </h3>
                     <p className="text-white/90 text-sm">
                       Chat with us on WhatsApp for instant support
                     </p>
-                  </div>
-                  <a
+                  </div> */}
+              {/* <a
                     href="https://wa.me/919849760254"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-white text-green-600 px-6 py-3 rounded-xl font-semibold hover:bg-green-50 transition-colors whitespace-nowrap"
                   >
                     Chat Now
-                  </a>
-                </div>
-              </div>
+                  </a> */}
+              {/* </div>
+              </div> */}
             </div>
 
             {/* Store Information */}
-            <div className="space-y-8">
+            <div className="space-y-8 grid grid-cols-2 gap-4">
               <div>
                 <h2 className="font-semibold text-4xl text-[var(--brand-maroon)] mb-6">
                   Visit Our Store
@@ -264,8 +264,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-[var(--brand-maroon)] mb-2">Email</h3>
-                      <a href="mailto:contact@purnimajewellers.com" className="text-[var(--brand-maroon)]/70 hover:text-[var(--brand-maroon)] transition-colors">
-                        contact@purnimajewellers.com
+                      <a href="mailto:contact@purnimajeweller.com" className="text-[var(--brand-maroon)]/70 hover:text-[var(--brand-maroon)] transition-colors">
+                        contact@purnimajeweller.com
                       </a>
                     </div>
                   </div>
@@ -277,7 +277,7 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold text-[var(--brand-maroon)] mb-2">Business Hours</h3>
                       <div className="text-[var(--brand-maroon)]/70 space-y-1">
-                        <p>Monday - Sunday: 10:00 AM - 10:00 PM</p>
+                        <p>Monday - Sunday: 11:00 AM - 10:00 PM</p>
                         {/* <p>Sunday: 11:00 AM - 6:00 PM</p> */}
                       </div>
                     </div>

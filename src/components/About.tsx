@@ -69,58 +69,111 @@ export default function About() {
             Our Story
           </h1>
           <p className="text-xl lg:text-2xl text-[var(--brand-maroon)] max-w-3xl mx-auto">
-            Four decades of excellence, trust, and timeless
+            Three decades of excellence, trust, and timeless
             elegance
           </p>
         </div>
       </section>
 
       {/* Story Section */}
-      <section className="py-10">
+      <section className="py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=600&fit=crop"
-                  alt="Purnima Jewellers heritage"
-                  className="w-full h-full object-cover"
-                />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* <div className="text-center mb-10">
+                  <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
+                    Know About Our Founder
+                  </h2>
+                  <p className="text-xl text-black">
+                    The visionary behind Purnima Jewellers
+                  </p>
+                </div> */}
+                <div>
+                  <div className="grid md:grid-cols-[200px_1fr] gap-2 max-w-5xl mx-auto">
+                    {team.map((member, index) => (
+                      <div key={index} className="text-center group flex flex-col items-center">
+                        <div className="relative mb-6 w-50 h-56">
+                          <div className="w-full h-full rounded-2xl overflow-hidden shadow-xl group-hover:shadow-2xl transition-al">
+                            <ImageWithFallback
+                              src={member.image}
+                              alt={member.name}
+                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                          </div>
+                          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-[var(--brand-gold-1)] px-4 py-2 rounded-lg shadow-lg">
+                            <Users className="w-5 h-5 text-[var(--brand-maroon)]" />
+                          </div>
+                        </div>
+                        <h3 className="  font-semibold text-2xl text-black mb-1">
+                          {member.name}
+                        </h3>
+                        <p className="text-black font-medium">
+                          {member.role}
+                        </p>
+                      </div>
+                    ))}
+                    <div className="rounded-2xl bg-white p-8 shadow-xl border border-[#D4AF37]/20">
+                      <h2 className="text-3xl font-serif font-bold text-[#681f31] mb-8">
+                        Founder's Journey
+                      </h2>
+
+                      <div className="space-y-6 border-l-2 border-[#D4AF37] pl-6">
+                        <div>
+                          <h3 className="font-bold text-xl text-[#681f31]">1998</h3>
+                          <p className="text-black">
+                            Began the journey as an individual jewellery craftsman.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h3 className="font-bold text-xl text-[#681f31]">2010</h3>
+                          <p className="text-black">
+                            Entered the B2B market, creating trusted designs for jewellery retailers.
+                          </p>
+                        </div>
+
+                        <div>
+                          <h3 className="font-bold text-xl text-[#681f31]">2026</h3>
+                          <p className="text-black">
+                            Founded <span className="font-semibold">Purnima Jeweller</span> to bring
+                            exceptional craftsmanship directly to customers with honest pricing.
+                          </p>
+                        </div>
+
+                        {/* <p className="italic text-[#681f31] font-medium pt-2">
+                          "Purnima Jeweller is not complete without your happiness."
+                        </p> */}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-[var(--brand-gold-1)]/20 rounded-full blur-3xl -z-10"></div>
             </div>
-            <div className="space-y-6">
-              <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] leading-tight">
-                Legacy of Trust Since 1985
-              </h2>
+            <div className="space-y-2">
+              {/* <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] leading-tight">
+                Legacy of Trust Since 1998
+              </h2> */}
               <p className="text-lg text-black leading-relaxed">
-                What began as a small family business in the
-                heart of Mumbai has grown into one of India's
-                most trusted jewellery brands. For over three
-                decades, we've been crafting moments of joy and
-                celebrating life's precious milestones with our
-                customers.
+                What began as a passion for jewellery craftsmanship has shaped Purnima Jeweller into the trusted name it is today. With a legacy spanning over three decades, our journey has been built on dedication, precision, and an unwavering commitment to creating jewellery that celebrates life's most cherished moments.
               </p>
+              {/* <p className="text-lg text-black leading-relaxed">
+                From handcrafted designs rooted in traditional artistry to embracing modern innovation, every piece we create reflects our promise of exceptional quality, purity, and authenticity. The trust our customers place in us has been the foundation of our growth and the inspiration behind every milestone we achieve.
+              </p> */}
               <p className="text-lg text-black leading-relaxed">
-                Our journey is built on unwavering commitment to
-                quality, transparency, and customer
-                satisfaction. Every piece of jewellery that
-                leaves our showroom carries with it our promise
-                of excellence and authenticity.
+                Today, Purnima Jeweller proudly continues its legacy by blending timeless craftsmanship with innovative digital solutions, making gold ownership and savings more accessible, transparent, and rewarding for every family. As we look to the future, we remain committed to preserving the values that have defined us for more than three decades while continuing to craft memories that last a lifetime.
               </p>
-              <p className="text-lg text-black leading-relaxed">
-                Today, we're proud to serve over 50,000
-                families, combining traditional craftsmanship
-                with modern fintech solutions to make gold
-                ownership accessible and rewarding for everyone.
+
+              <p className="italic text-[#681f31] font-medium mt-20">
+                "Purnima Jeweller is not complete without your happiness."
               </p>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Timeline */}
-      <section className="py-10 bg-white">
+        {/* Timeline */}
+        {/* <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
@@ -147,10 +200,10 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Values */}
-      <section className="py-10 bg-[var(--brand-ivory)]">
+        {/* Values */}
+        {/* <section className="py-10 bg-[var(--brand-ivory)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
@@ -181,11 +234,11 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Leadership Team */}
-      <section className="py-10 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Leadership Team */}
+
+        {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <h2 className="  font-bold text-4xl lg:text-5xl text-[var(--brand-maroon)] mb-4">
               Know About Our Founder
@@ -253,11 +306,11 @@ export default function About() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white">
+      {/* <section className="py-20 bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="  font-bold text-4xl lg:text-5xl mb-6">
             Be Part of Our Story
@@ -281,7 +334,7 @@ export default function About() {
             </a>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

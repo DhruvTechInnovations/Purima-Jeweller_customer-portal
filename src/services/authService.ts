@@ -47,17 +47,17 @@ export const authService = {
   /**
    * Send OTP to user — uses public API.
    */
-  async sendOTP(payload: { phone: string }) {
-    const res = await API.post(ENDPOINTS.SEND_OTP, payload);
-    return res.data;
-  },
+  // async sendOTP(payload: { phone: string }) {
+  //   const res = await API.post(ENDPOINTS.SEND_OTP, payload);
+  //   return res.data;
+  // },
   /**
    * Verify OTP — uses public API.
    */
-  async verifyOTP(payload: { phone: string; otp: string }) {
-    const res = await API.post(ENDPOINTS.VERIFY_OTP, payload);
-    return res.data;
-  },
+  // async verifyOTP(payload: { phone: string; otp: string }) {
+  //   const res = await API.post(ENDPOINTS.VERIFY_OTP, payload);
+  //   return res.data;
+  // },
   /**
    * Forgot Password — Request password reset email / OTP link.
    */

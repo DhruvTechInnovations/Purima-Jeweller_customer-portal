@@ -3,9 +3,10 @@
 import { useState, Suspense } from 'react';
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Mail, Lock, Smartphone, ArrowRight } from 'lucide-react';
+import { Mail, Lock, Smartphone, ArrowRight, EyeOff, Eye } from 'lucide-react';
 import { useAuth } from "@/providers/AuthProvider";
 import { authService } from "@/services/authService";
+import { Button } from './ui/button';
 
 function LoginContent() {
   const [loginMethod, setLoginMethod] = useState<'password' | 'otp'>('password');
@@ -21,6 +22,8 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const returnTo = searchParams.get('returnTo');
+  const [showPassword, setShowPassword] = useState(false);
+
 
   const handleLoginSuccess = (token: string, userData?: any) => {
     login(token, userData);
@@ -102,7 +105,7 @@ function LoginContent() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--brand-maroon)] to-[var(--brand-maroon)]/80 shadow-lg mb-4">
-            <span className="font-['Playfair_Display'] font-bold text-2xl text-[var(--brand-gold-1)]">PJ</span>
+            <span className="font-['Playfair_Display'] font-bold text-2xl text-[var(--brand-gold-1)]"><img src='/images/logo.png'></img></span>
           </div>
           <h1 className="font-['Playfair_Display'] font-bold text-3xl text-[var(--brand-maroon)] mb-2">
             Welcome Back
@@ -120,8 +123,8 @@ function LoginContent() {
         {/* Login Card */}
         <div className="bg-white rounded-3xl shadow-2xl p-8 border border-[var(--brand-maroon)]/10">
           {/* Login Method Toggle */}
-          <div className="flex items-center bg-[var(--brand-ivory)]/50 rounded-xl p-1 mb-8">
-            <button
+          {/* <div className="flex items-center bg-[var(--brand-ivory)]/50 rounded-xl p-1 mb-8"> */}
+          {/* <button
               onClick={() => setLoginMethod('password')}
               className={`flex-1 py-3 rounded-lg font-semibold transition-all ${loginMethod === 'password'
                 ? 'bg-white text-[var(--brand-maroon)] shadow-md'
@@ -129,8 +132,8 @@ function LoginContent() {
                 }`}
             >
               Password
-            </button>
-            <button
+            </button> */}
+          {/* <button
               onClick={() => setLoginMethod('otp')}
               className={`flex-1 py-3 rounded-lg font-semibold transition-all ${loginMethod === 'otp'
                 ? 'bg-white text-[var(--brand-maroon)] shadow-md'
@@ -138,8 +141,8 @@ function LoginContent() {
                 }`}
             >
               OTP
-            </button>
-          </div>
+            </button> */}
+          {/* </div> */}
 
           {error && (
             <div className="mb-4 p-3 rounded-xl bg-red-50 text-red-600 text-xs font-semibold text-center border border-red-200">
@@ -174,24 +177,37 @@ function LoginContent() {
                 <div className="relative">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--brand-maroon)]/40" />
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     className="w-full pl-12 pr-4 py-3.5 bg-[var(--brand-ivory)]/30 border border-[var(--brand-maroon)]/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--brand-gold-1)] focus:border-transparent transition-all"
                     required
                   />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 hover:bg-transparent cursor-pointer"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4 text-gray-500" />
+                    ) : (
+                      <Eye className="h-4 w-4 text-gray-500" />
+                    )}
+                  </Button>
                 </div>
               </div>
 
               <div className="flex items-center justify-between">
-                <label className="flex items-center space-x-2 cursor-pointer">
+                {/* <label className="flex items-center space-x-2 cursor-pointer">
                   <input
                     type="checkbox"
                     className="w-4 h-4 text-[var(--brand-maroon)] rounded focus:ring-[var(--brand-gold-1)]"
                   />
                   <span className="text-sm text-[var(--brand-maroon)]/70">Remember me</span>
-                </label>
+                </label> */}
                 <Link href="/forgot-password" className="text-sm text-[var(--brand-maroon)] font-semibold hover:text-[var(--brand-gold-1)] transition-colors">
                   Forgot Password?
                 </Link>

@@ -4,11 +4,11 @@ export default function Terms() {
   const sections = [
     {
       title: '1. Acceptance of Terms',
-      content: 'By accessing and using the Purnima Jewellers website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.',
+      content: 'By accessing and using the Purnima Jeweller website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.',
     },
     {
       title: '2. Use License',
-      content: 'Permission is granted to temporarily download one copy of the materials on Purnima Jewellers website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title.',
+      content: 'Permission is granted to temporarily download one copy of the materials on Purnima Jeweller website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title.',
     },
     {
       title: '3. Product Information',
@@ -24,7 +24,7 @@ export default function Terms() {
     },
     {
       title: '6. Certification and Hallmarking',
-      content: 'All gold jewellery sold by Purnima Jewellers is BIS hallmarked and comes with proper certification. We guarantee the purity and authenticity of all products sold.',
+      content: 'All gold jewellery sold by Purnima Jeweller is BIS hallmarked and comes with proper certification. We guarantee the purity and authenticity of all products sold.',
     },
     {
       title: '7. Privacy and Data Protection',
@@ -32,7 +32,7 @@ export default function Terms() {
     },
     {
       title: '8. Limitations of Liability',
-      content: 'Purnima Jewellers shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service.',
+      content: 'Purnima Jeweller shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service.',
     },
     {
       title: '9. Governing Law',
@@ -40,7 +40,7 @@ export default function Terms() {
     },
     {
       title: '10. Modifications to Terms',
-      content: 'Purnima Jewellers reserves the right to revise these terms of service at any time without notice. By using this website, you are agreeing to be bound by the current version of these terms and conditions.',
+      content: 'Purnima Jeweller reserves the right to revise these terms of service at any time without notice. By using this website, you are agreeing to be bound by the current version of these terms and conditions.',
     },
   ];
 
@@ -53,14 +53,14 @@ export default function Terms() {
             Terms & Conditions
           </h1>
           <p className="text-lg text-[var(--brand-maroon)]/70">
-            Last updated: April 22, 2026
+            Last updated: July 30, 2026
           </p>
         </div>
 
         {/* Introduction */}
         <div className="bg-white rounded-2xl p-8 shadow-lg mb-8">
           <p className="text-lg text-[var(--brand-maroon)]/70 leading-relaxed">
-            Welcome to Purnima Jewellers. These terms and conditions outline the rules and regulations for the use of our website and services. Please read these terms carefully before using our services.
+            Welcome to Purnima Jeweller. These terms and conditions outline the rules and regulations for the use of our website and services. Please read these terms carefully before using our services.
           </p>
         </div>
 
@@ -87,10 +87,10 @@ export default function Terms() {
             If you have any questions about these Terms & Conditions, please contact us at:
           </p>
           <a
-            href="mailto:legal@purnimajewellers.com"
+            href="mailto:legal@purnimajeweller.com"
             className="inline-flex items-center text-[var(--brand-gold-1)] font-semibold hover:text-[var(--brand-gold-2)] transition-colors"
           >
-            legal@purnimajewellers.com
+            legal@purnimajeweller.com
           </a>
         </div>
       </div>

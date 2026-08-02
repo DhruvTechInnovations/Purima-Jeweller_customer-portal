@@ -49,11 +49,11 @@ export default function Privacy() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="font-['Playfair_Display'] font-bold text-5xl text-[var(--brand-maroon)] mb-4">
+          <h1 className="font-semibold text-5xl text-[var(--brand-maroon)] mb-4">
             Privacy Policy
           </h1>
           <p className="text-lg text-[var(--brand-maroon)]/70">
-            Last updated: April 22, 2026
+            Last updated: July 30, 2026
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export default function Privacy() {
         <div className="space-y-6">
           {sections.map((section, index) => (
             <div key={index} className="bg-white rounded-2xl p-8 shadow-lg">
-              <h2 className="font-['Playfair_Display'] font-semibold text-2xl text-[var(--brand-maroon)] mb-4">
+              <h2 className="font text-2xl text-[var(--brand-maroon)] mb-4">
                 {section.title}
               </h2>
               <p className="text-[var(--brand-maroon)]/70 leading-relaxed">
@@ -83,7 +83,7 @@ export default function Privacy() {
 
         {/* Contact */}
         <div className="mt-12 bg-gradient-to-r from-[var(--brand-maroon)] to-[var(--brand-maroon)]/90 rounded-2xl p-8 text-white">
-          <h3 className="font-['Playfair_Display'] font-semibold text-2xl mb-3">
+          <h3 className="font-semibold text-2xl mb-3">
             Contact Us About Privacy
           </h3>
           <p className="text-white/90 mb-6">
@@ -91,7 +91,7 @@ export default function Privacy() {
           </p>
           <div className="space-y-2">
             <p className="text-white/90">Email: <a href="mailto:privacy@purnimajeweller.com" className="text-[var(--brand-gold-1)] font-semibold hover:text-[var(--brand-gold-2)] transition-colors">privacy@purnimajeweller.com</a></p>
-            <p className="text-white/90">Phone: <a href="tel:+919876543210" className="text-[var(--brand-gold-1)] font-semibold hover:text-[var(--brand-gold-2)] transition-colors">+91 98765 43210</a></p>
+            <p className="text-white/90">Phone: <a href="tel:+919876543210" className="text-[var(--brand-gold-1)] font-semibold hover:text-[var(--brand-gold-2)] transition-colors">+91 9849760254</a></p>
           </div>
         </div>
       </div>

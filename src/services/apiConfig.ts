@@ -1,18 +1,25 @@
 // config.ts
 
+const DEV_URL = 'http://localhost:3005/api'
+const PROD_URL = 'https://backend.purnimajeweller.com/api'
+
 // Base URLs
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3005/api";
+  // process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3005/api";
+  PROD_URL
+// 'https://backend.purnimajeweller.com/api'
+
 
 export const GOLD_MICROSERVICE_URL =
-  process.env.NEXT_PUBLIC_GOLD_SERVICE_URL || "http://localhost:3002/api";
+  // process.env.NEXT_PUBLIC_GOLD_SERVICE_URL || "http://localhost:3002/api";
+  "https://backend.purnimajeweller.com/api"
 
 // API Endpoints
 export const ENDPOINTS = {
   // Authentication
   REGISTER: "/v1/auth/register",
   LOGIN: "/v1/auth/login",
-  REFRESH: "/v1/auth/refresh",
+  // REFRESH: "/v1/auth/refresh",
   VALIDATE: "/v1/auth/validate",
   LOGOUT: "/v1/auth/logout",
   SEND_OTP: "/v1/auth/send-otp",
@@ -30,6 +37,9 @@ export const ENDPOINTS = {
   WISHLIST_TOGGLE: (id?: number | string) =>
     id ? `/v1/wishlist/toggle/${id}` : "/v1/wishlist/toggle",
 
+  DELETE_WISHLIST_PRODUCT: (id?: number | string) =>
+    `/v1/wishlist/delete/${id}`,
+
   // Enquiry
   ENQUIRY: "/v1/enquiry",
 
@@ -38,5 +48,5 @@ export const ENDPOINTS = {
   SCHEME_VERIFY_PAYMENT: "/v1/payments/scheme/verify",
 
   // Gold Service
-  GOLD_PRICE: `${GOLD_MICROSERVICE_URL}/api/gold-price/get-price`,
+  GOLD_PRICE: `${GOLD_MICROSERVICE_URL}/live`,
 };

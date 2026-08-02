@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import private_api from "@/services/private_api";
-import { setAuthToken } from "@/services/token";
+import { clearAuthToken, setAuthToken } from "@/services/token";
 import { Sparkles, Lock, X, LogIn, UserPlus } from "lucide-react";
 import { authService } from "@/services/authService";
 
@@ -89,12 +89,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   /**
    * Clear token from memory and React state, redirect to home.
    */
-  const logout = useCallback(() => {
-    authService.logout()
-    setAuthToken(null);
-    setToken(null);
-    setUser(null);
-    router.push("/");
+  // const logout = useCallback(async () => {
+  //   await authService.logout()
+  //   setAuthToken(null);
+  //   setToken(null);
+  //   setUser(null);
+  //   router.push("/");
+  // }, [router]);
+  const logout = useCallback(async () => {
+    try {
+      await authService.logout();
+    } finally {
+      setAuthToken(null);
+      setToken(null);
+      setUser(null);
+      clearAuthToken()
+
+      router.replace("/");
+    }
   }, [router]);
 
   /**

@@ -17,21 +17,21 @@ export default function Footer() {
     { name: "About Us", path: "/about" },
     { name: "Our Collections", path: "/catalogue" },
     { name: "Gold Schemes", path: "/schemes" },
-    { name: "Blog & Tips", path: "/blog" },
+    // { name: "Blog & Tips", path: "/blog" },
   ];
 
   const policies = [
     { name: "Terms & Conditions", path: "/terms" },
     { name: "Privacy Policy", path: "/privacy" },
-    { name: "Refund Policy", path: "/refund" },
-    { name: "Shipping Policy", path: "/shipping" },
+    // { name: "Refund Policy", path: "/refund" },
+    // { name: "Shipping Policy", path: "/shipping" },
   ];
 
   const socialLinks = [
-    { icon: Facebook, url: "#", label: "Facebook" },
-    { icon: Instagram, url: "#", label: "Instagram" },
-    { icon: Twitter, url: "#", label: "Twitter" },
-    { icon: Youtube, url: "#", label: "YouTube" },
+    { icon: Facebook, url: "", label: "Facebook" },
+    { icon: Instagram, url: "https://www.instagram.com/purnimajeweller_?utm_source=qr&igsh=c2xtbHFoaWt4enJ0", label: "Instagram" },
+    // { icon: Twitter, url: "#", label: "Twitter" },
+    { icon: Youtube, url: "https://www.youtube.com/@purnimajeweller-s1f", label: "YouTube" },
   ];
 
   return (
@@ -62,6 +62,8 @@ export default function Footer() {
                   key={social.label}
                   href={social.url}
                   className="w-10 h-10 rounded-xl bg-white/10 hover:bg-[var(--brand-gold-1)] flex items-center justify-center transition-all group"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5 text-white group-hover:text-[var(--brand-maroon)] transition-colors" />
@@ -139,7 +141,7 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/20">
+            {/* <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/20">
               <div className="flex items-center space-x-3 mb-3">
                 <Smartphone className="w-6 h-6 text-[var(--brand-gold-1)]" />
                 <span className="font-semibold">
@@ -149,19 +151,19 @@ export default function Footer() {
               <button className="w-full bg-[var(--brand-gold-1)] hover:bg-[var(--brand-gold-2)] text-[var(--brand-maroon)] rounded-lg px-4 py-2.5 font-semibold transition-colors">
                 Get the App
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-white/60 text-sm text-poppins">
-            © 2026 Purnima Jeweller Pvt Ltd. All rights reserved.|
-            Powered by DhruvTech Innovations Pvt Ltd. | Crafted with love
+            © 2026 Purnima Jeweller Pvt. Ltd. All rights reserved.|
+            Powered by DhruvTech Innovations Pvt. Ltd. | Crafted with love
             in India
           </p>
           <p className="text-white/60 text-sm">
-            BIS Hallmarked Jewellery | HUID Certified
+            BIS Certified HUID Hallmark Jewellery
           </p>
         </div>
       </div>

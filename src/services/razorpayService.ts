@@ -58,10 +58,11 @@ export async function createSchemeOrder(
   payload: RazorpayOrderRequest
 ): Promise<RazorpayOrderResponse> {
   const res = await private_api.post("/v1/payments/scheme/create-order", payload);
-  const data = res.data?.data ?? res.data;
+  console.log('inside the razorpay server create order', res.data.key_id)
+  const data = res.data;
   return {
     ...data,
-    key_id: data.key_id || 'rzp_test_TItfBw3TP7L8nf',
+    key_id: data.key_id || 'rzp_live_TItJkmUhM80yx7',
   };
 }
 

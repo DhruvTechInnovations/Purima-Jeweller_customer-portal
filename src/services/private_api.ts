@@ -6,11 +6,14 @@ import {
   clearAuthToken,
 } from "./token";
 
-const private_api = axios.create({
-  baseURL:
-    process.env.NEXT_PUBLIC_API_BASE_URL ||
-    "http://localhost:3005/api",
+const DEV_URL = 'http://localhost:3005/api'
+const PROD_URL = 'https://backend.purnimajeweller.com/api'
 
+const private_api = axios.create({
+  baseURL: PROD_URL,
+  // // process.env.NEXT_PUBLIC_API_BASE_URL ||
+  // // "http://localhost:3005/api",
+  // "https://backend.purnimajeweller.com/api",
   withCredentials: true,
 
   headers: {

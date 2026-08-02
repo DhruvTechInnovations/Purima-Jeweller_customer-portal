@@ -35,7 +35,7 @@ export default function Profile() {
   const [schemes, setSchemes] = useState<UserSchemeSubscription[]>([]);
 
   // Form states
-  const [name, setName] = useState(user?.name || user?.fullName || "Valued Customer");
+  const [name, setName] = useState(user?.name || user?.fullName);
   const [email, setEmail] = useState(user?.email || "");
   const [phone, setPhone] = useState(user?.phone || "");
   const [isEditing, setIsEditing] = useState(false);
@@ -103,6 +103,21 @@ export default function Profile() {
     if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
     return fullName.slice(0, 2).toUpperCase();
   };
+
+  if (loading) {
+    return (<div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
+      <div className="w-16 h-16 rounded-2xl bg-[var(--brand-maroon)]/5 flex items-center justify-center mb-4 border border-[var(--brand-maroon)]/10">
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--brand-maroon)]" />
+      </div>
+      <h3 className="text-base font-semibold text-[var(--brand-maroon)] mb-1">
+        Verifying Account Session
+      </h3>
+      <p className="text-xs text-gray-500 max-w-xs">
+        Please wait while we securely validate your credentials…
+      </p>
+    </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-neutral-50/50 py-12 px-4 sm:px-6 lg:px-8">

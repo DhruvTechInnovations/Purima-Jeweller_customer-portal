@@ -89,7 +89,9 @@ export function useRazorpay() {
         return;
       }
 
-      const keyId = order.key_id || 'rzp_test_TItfBw3TP7L8nf';
+      const keyId = order.key_id || 'rzp_live_TItJkmUhM80yx7';
+
+      console.log('key id inside the useRazorpay', keyId)
       if (!keyId) {
         console.error("[Razorpay] Missing key_id. Please pass key_id in order response or set NEXT_PUBLIC_RAZORPAY_KEY_ID in .env.");
       }
@@ -100,9 +102,9 @@ export function useRazorpay() {
         key: keyId,
         amount: order.amount,
         currency: order.currency || "INR",
-        name: "Purnima Jewellers",
+        name: "Purnima Jeweller",
         description: `Scheme Enrollment — ${schemeName}`,
-        image: "/logo.png", // update with your actual logo path
+        image: "/images/purnima.png", // update with your actual logo path
         order_id: order.razorpay_order_id || String(order.order_id),
         prefill: {
           name: order.customer_name,
