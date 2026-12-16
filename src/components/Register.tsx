@@ -1211,6 +1211,7 @@
 import { useState, useRef } from "react";
 import { Eye, EyeOff, Upload, CheckCircle2, X } from "lucide-react";
 import { toast } from "sonner";
+import { API_BASE_URL } from "@/services/apiConfig";
 
 /* =========================================================
    COMPONENT
@@ -1312,10 +1313,54 @@ export default function Register() {
         "bg-emerald-500",
     ][strength];
 
+    const validateForm = (): boolean => {
+        const newErrors: FormErrors = {};
+
+        if (!form.name.trim()) newErrors.name = "Full name is required";
+        if (!form.mobile.trim()) {
+            newErrors.mobile = "Mobile number is required";
+        } else if (!/^[6-9]\d{9}$/.test(form.mobile.trim())) {
+            newErrors.mobile = "Enter a valid 10-digit mobile number";
+        }
+
+        if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+            newErrors.email = "Enter a valid email address";
+        }
+
+        if (!form.houseNo.trim()) newErrors.houseNo = "House / Plot No is required";
+        if (!form.street.trim()) newErrors.street = "Street is required";
+        if (!form.city.trim()) newErrors.city = "City is required";
+        if (!form.district.trim()) newErrors.district = "District is required";
+        if (!form.state.trim()) newErrors.state = "Please select a state";
+        if (!form.pincode.trim()) {
+            newErrors.pincode = "Pincode is required";
+        } else if (!/^\d{6}$/.test(form.pincode.trim())) {
+            newErrors.pincode = "Pincode must be 6 digits";
+        }
+
+        if (!form.govIdType.trim()) newErrors.govIdType = "Please select an ID type";
+
+        if (form.nomineeMobile.trim() && !/^[6-9]\d{9}$/.test(form.nomineeMobile.trim())) {
+            newErrors.nomineeMobile = "Enter a valid 10-digit mobile number";
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSubmitError("");
 
+        // 1. Validate required form fields before starting submission
+        if (!validateForm()) {
+            const msg = "Please fill in all required fields correctly.";
+            setSubmitError(msg);
+            toast.error(msg);
+            return;
+        }
+
+        // 2. Validate Document Upload
         if (!selectedFile) {
             const msg = "Please upload your government ID document.";
             setSubmitError(msg);
@@ -1349,36 +1394,37 @@ export default function Register() {
             if (selectedFile) {
                 formData.append("document", selectedFile);
             }
-            for (const [key, value] of formData.entries()) {
-                console.log(key, value);
-            }
 
-            const response = await fetch("https://backend.purnimajeweller.com/api/v1/register", {
+            const response = await fetch(`${API_BASE_URL}/v1/register`, {
                 method: "POST",
                 body: formData,
             });
 
             const data = await response.json();
-            console.log('response in register', data)
+            console.log('response in register', data);
 
             if (!response.ok) {
-                setSubmitting(false);
-                if (data.errors) {
+                toast.dismiss(toastId);
+
+                if (data.errors && Array.isArray(data.errors)) {
+                    const fieldErrs: FormErrors = {};
                     data.errors.forEach((error: { field: string; message: string }) => {
-                        toast.error(
-                            errorMessageMap[error.field] ?? error.message,
-                            { id: toastId }
-                        );
+                        const userMsg = errorMessageMap[error.field] ?? error.message;
+                        toast.error(userMsg);
+                        if (error.field && error.field in initialForm) {
+                            fieldErrs[error.field as keyof FormErrors] = userMsg;
+                        }
                     });
-
-                    throw new Error("Validation failed");
+                    if (Object.keys(fieldErrs).length > 0) {
+                        setErrors((prev) => ({ ...prev, ...fieldErrs }));
+                    }
+                } else {
+                    const errorMessage =
+                        data.message || "Registration failed. Please check your details.";
+                    toast.error(errorMessage);
+                    setSubmitError(errorMessage);
                 }
-
-                const errorMessage =
-                    data.message || "Registration failed. Please check your details.";
-
-                toast.error(errorMessage, { id: toastId });
-                throw new Error(errorMessage);
+                return;
             }
 
             toast.success(data.message || "Registration submitted successfully!", { id: toastId });
@@ -1393,9 +1439,15 @@ export default function Register() {
             }
         } catch (err) {
             console.error(err);
-            setSubmitError(
-                err instanceof Error ? err.message : "Something went wrong. Please try again."
-            );
+            toast.dismiss(toastId);
+
+            const userFriendlyMsg =
+                err instanceof Error && err.message !== "Failed to fetch"
+                    ? err.message
+                    : "Unable to connect to the server. Please check your network or try again later.";
+
+            setSubmitError(userFriendlyMsg);
+            toast.error(userFriendlyMsg);
         } finally {
             setSubmitting(false);
         }
@@ -1682,7 +1734,7 @@ export default function Register() {
                                         >
                                             <option value="">Select ID</option>
                                             <option value="Aadhaar Card">Aadhaar Card</option>
-                                            <option value="PAN Card">PAN Card</option>
+                                            <option value="Pan Card">PAN Card</option>
                                             <option value="Driving License">Driving License</option>
                                             <option value="Passport">Passport</option>
                                             <option value="Voter ID">Voter ID</option>

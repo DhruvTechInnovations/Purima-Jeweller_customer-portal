@@ -54,6 +54,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // (withCredentials: true already sends them via private_api).
         const res = await private_api.post("/v1/auth/validate");
         const userData = res.data?.data || res.data?.user || null;
+        console.log('user data from auth provider', res.data)
         const returnedToken = res.data?.accessToken || res.data?.token || null;
 
         if (returnedToken) {

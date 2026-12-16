@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { X, Sparkles, TrendingUp, Percent, Truck } from "lucide-react";
+import { X, Sparkles, TrendingUp, Percent, Truck, Rocket, Sparkle } from "lucide-react";
 
 export default function Banner() {
   const [isVisible, setIsVisible] = useState(true);
@@ -30,13 +30,15 @@ export default function Banner() {
   const goldPrice24K = Math.round(goldPrice24K1).toLocaleString('en-In')
   console.log("goldPrice24K", typeof (goldPrice24K))
   const goldPrice22K = Number(goldData?.data?.gold_22k).toLocaleString('en-In')
+  const goldPrice18K = Number(goldData?.data?.gold_18k).toLocaleString('en-In')
   const silverPrice = Number(goldData?.data?.silver)
+
   // Create announcement items for the scrolling ticker
   const announcements = [
     {
       icon: <TrendingUp className="w-4 h-4 text-[var(--brand-gold-1)] animate-pulse" />,
       text: goldPrice24K
-        ? `Live Gold Rates Today - 24K: ₹${goldPrice24K}/gm | 22K: ₹${goldPrice22K}/gm | Silver: ₹${silverPrice}/10gm`
+        ? `Live Gold Rates Today - 24K: ₹${goldPrice24K}/gm | 22K: ₹${goldPrice22K}/gm | 18K: ₹${goldPrice18K}/gm | Silver: ₹${silverPrice}/10gm`
         : "Loading Live Gold Rates...",
     },
     // {
@@ -47,6 +49,10 @@ export default function Banner() {
     //   icon: <Truck className="w-4 h-4 text-[var(--brand-gold-1)]" />,
     //   text: "Free Insured Home Delivery & Transit Insurance across India",
     // },
+    {
+      icon: <span className="text-sm">🪁</span>,
+      text: "Happy New Year 2027 & Makar Sankranthi Mahotsav: Handcrafted 916 Hallmarked Gold & Diamond Jewellery | Special Festive Making Charges & Gold Saving Schemes!",
+    },
     {
       icon: <Sparkles className="w-4 h-4 text-[var(--brand-gold-1)]" />,
       text: "All Jewellery is 100% BIS Hallmarked & HUID Certified",

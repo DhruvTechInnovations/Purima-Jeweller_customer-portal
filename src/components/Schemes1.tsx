@@ -46,6 +46,56 @@
 
 // const collections = [
 //     {
+//         id: "simple",
+//         title: "Simple Savings",
+//         subtitle: "Start Small, Save Smart",
+//         icon: Sparkles,
+//         color:
+//             "from-emerald-50 to-teal-100",
+//
+//         amount:
+//             "₹1,000 - ₹3,000",
+//
+//         description:
+//             "Perfect for budget-friendly gold savings with easy monthly plans.",
+//
+//         schemes: [
+//             {
+//                 amount: "₹1,000",
+//                 amountNum: 1000,
+//                 name: "Swarna Bachat Scheme",
+//                 features: [
+//                     "Save ₹1,000 for 15 months",
+//                     "Monthly installments",
+//                     "No Wastage",
+//                     "No Making charges"
+//                 ]
+//             },
+//             {
+//                 amount: "₹2,000",
+//                 amountNum: 2000,
+//                 name: "Swarna Nidhi Scheme",
+//                 features: [
+//                     "Save ₹2,000 for 15 months",
+//                     "Monthly installments",
+//                     "No Wastage",
+//                     "No Making charges"
+//                 ]
+//             },
+//             {
+//                 amount: "₹3,000",
+//                 amountNum: 3000,
+//                 name: "Swarna Sparsh Scheme",
+//                 features: [
+//                     "Save ₹3,000 for 15 months",
+//                     "Monthly installments",
+//                     "No Wastage",
+//                     "No Making charges"
+//                 ]
+//             },
+//         ],
+//     },
+//     {
 //         id: "classic",
 //         title: "Classic Collection",
 //         subtitle: "Start Your Golden Journey",
@@ -900,7 +950,15 @@ import {
     CreditCard,
     AlertCircle,
     XCircle,
+    TrendingUp,
+    Wallet,
+    Coins,
+    Phone,
+    Mail,
+    MapPin,
+    Clock,
 } from "lucide-react";
+import WhatsAppIcon from "./Whatsapp";
 
 import {
     Card,
@@ -933,6 +991,56 @@ import {
 } from "@/services/razorpayService";
 
 const collections = [
+    {
+        id: "simple",
+        title: "Simple Savings",
+        subtitle: "Start Small, Save Smart",
+        icon: Sparkles,
+        color:
+            "from-emerald-50 to-teal-100",
+
+        amount:
+            "₹1,000 - ₹3,000",
+
+        description:
+            "Perfect for budget-friendly gold savings with easy monthly plans.",
+
+        schemes: [
+            {
+                amount: "₹1,000",
+                amountNum: 1000,
+                name: "Swarna Bachat Scheme",
+                features: [
+                    "Save ₹1,000 for 15 months",
+                    "Monthly installments",
+                    "No Wastage",
+                    "No Making charges"
+                ]
+            },
+            {
+                amount: "₹2,000",
+                amountNum: 2000,
+                name: "Swarna Nidhi Scheme",
+                features: [
+                    "Save ₹2,000 for 15 months",
+                    "Monthly installments",
+                    "No Wastage",
+                    "No Making charges"
+                ]
+            },
+            {
+                amount: "₹3,000",
+                amountNum: 3000,
+                name: "Swarna Sparsh Scheme",
+                features: [
+                    "Save ₹3,000 for 15 months",
+                    "Monthly installments",
+                    "No Wastage",
+                    "No Making charges"
+                ]
+            },
+        ],
+    },
     {
         id: "classic",
         title: "Classic Collection",
@@ -1131,7 +1239,36 @@ const collections = [
                 ]
             }
         ]
-    }
+    },
+    {
+        id: "sovereign-wealth",
+        isCustomInvestment: true,
+        featured: true,
+        title: "Sovereign Gold Wealth Portfolio",
+        subtitle: "Dynamic Asset Accumulation • Custom Investment",
+        badge: "CUSTOM INVESTMENT",
+        icon: TrendingUp,
+        color: "from-[#241018] via-[#3d1324] to-[#1a0710]",
+        amount: "Custom Investment",
+        description: "An exclusive, high-flexibility gold investment portfolio allowing you to invest any custom monthly or lump-sum amount of your choice with 100% certified 916 physical gold security, zero wastage, and zero making charges.",
+        schemes: [
+            {
+                amount: "Flexible / Custom Amount",
+                amountNum: 0,
+                name: "Sovereign Gold Wealth Portfolio",
+                isCustom: true,
+                features: [
+                    "Invest any custom amount (tailored monthly or one-time lump-sum deposits)",
+                    "Live gold booking locked at certified daily bullion rates",
+                    "100% BIS Hallmarked physical 916 gold backing & safety",
+                    "0% Making charges & 0% Wastage on maturity redemption",
+                    "Flexible installments: top-up, adjust or expand anytime",
+                    "Dedicated personal wealth advisor & concierge consultation",
+                    "Priority jewellery redemption across all Purnima Jeweller showrooms"
+                ]
+            }
+        ]
+    },
 
 ];
 
@@ -1346,6 +1483,55 @@ export default function SavingsCollections1() {
                     {collections.map((item: any, index) => {
                         const Icon = item.icon;
                         const isSelected = selectedCollection.id === item.id;
+                        const isCustom = item.isCustomInvestment;
+
+                        if (isCustom) {
+                            return (
+                                <motion.div
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.99 }}
+                                    className={`p-4 sm:p-6 border-2 rounded-2xl cursor-pointer transition-all duration-300 relative text-left overflow-hidden ${isSelected
+                                        ? "border-amber-400 bg-gradient-to-br from-[#270e1a] via-[#3a1223] to-[#160610] text-white shadow-xl ring-2 ring-amber-400/60"
+                                        : "border-amber-500/50 bg-gradient-to-br from-[#1d0b13] via-[#2a0e1c] to-[#15070e] text-white hover:border-amber-400/90 shadow-md"
+                                        }`}
+                                    key={index}
+                                    onClick={() => setSelectedCollection(item)}
+                                >
+                                    {/* Shimmering top banner badge */}
+                                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-[var(--brand-maroon)] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                                            <Sparkles className="w-3 h-3 text-[var(--brand-maroon)] fill-current" />
+                                            <span>Custom Wealth Investment</span>
+                                        </div>
+                                        <span className="text-[10px] uppercase font-bold tracking-wider text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-full border border-amber-400/30">
+                                            Contact to Invest
+                                        </span>
+                                    </div>
+
+                                    <div className="flex justify-between items-start gap-3">
+                                        <div className="min-w-0">
+                                            <h4 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
+                                                {item.title}
+                                            </h4>
+                                            <p className="text-amber-100/80 font-medium text-xs sm:text-sm mt-1">
+                                                {item.subtitle}
+                                            </p>
+                                        </div>
+                                        <div className="p-2.5 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl text-[var(--brand-maroon)] shadow-md shrink-0">
+                                            <Icon className="w-5 h-5 font-bold stroke-[2.5]" />
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-4 pt-3.5 border-t border-dashed border-amber-400/25 flex flex-wrap justify-between items-center gap-2">
+                                        <span className="text-xs text-amber-200/70 font-medium">Investment Plan</span>
+                                        <span className="text-xs sm:text-sm font-extrabold text-amber-300 bg-amber-400/10 px-2.5 py-1 rounded-lg border border-amber-400/30">
+                                            Plan Details & Contact &rarr;
+                                        </span>
+                                    </div>
+                                </motion.div>
+                            );
+                        }
+
                         return (
                             <motion.div
                                 whileHover={{ scale: 1.01 }}
@@ -1391,80 +1577,212 @@ export default function SavingsCollections1() {
                     viewport={{
                         once: true
                     }}
-                    className="col-span-1 border border-[var(--brand-gold-1)]/30 rounded-2xl p-4 sm:p-6 bg-[var(--brand-ivory)]/5 h-[440px] sm:h-[480px] lg:h-[520px] overflow-y-auto"
+                    className="col-span-1 border border-[var(--brand-gold-1)]/30 rounded-2xl p-4 sm:p-6 bg-[var(--brand-ivory)]/5 h-[480px] sm:h-[540px] lg:h-[580px] overflow-y-auto"
                 >
-                    <div className="flex flex-col h-full justify-between">
-                        <div className="p-1 sm:p-2">
+                    {selectedCollection.isCustomInvestment ? (
+                        <div className="flex flex-col space-y-5 p-1 sm:p-2">
+                            {/* Header */}
                             <div className="border-b border-[var(--brand-maroon)]/10 pb-4">
+                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-[var(--brand-maroon)] text-xs font-bold uppercase tracking-wider mb-2.5 shadow-xs">
+                                    <Sparkles className="w-3.5 h-3.5 fill-current" />
+                                    Bespoke Gold Investment
+                                </div>
                                 <h2 className="text-2xl sm:text-3xl font-bold text-[var(--brand-maroon)]">
                                     {selectedCollection.title}
                                 </h2>
-                                <p className="mt-1 text-gray-600 text-sm font-light">
-                                    {selectedCollection.subtitle} &bull; {selectedCollection.amount}
+                                <p className="mt-1.5 text-gray-600 text-sm font-light leading-relaxed">
+                                    {selectedCollection.description}
                                 </p>
                             </div>
 
-                            <div className="mt-6 space-y-4">
-                                {selectedCollection.schemes.map((scheme: any) => (
-                                    <div
-                                        key={scheme.name}
-                                        className="border border-[var(--brand-maroon)]/10 rounded-xl p-4 bg-white hover:border-[var(--brand-gold-1)]/50 transition-colors"
-                                    >
-                                        <div className="flex flex-wrap justify-between items-center gap-2">
-                                            <h4
-                                                className="font-semibold flex items-center gap-2 cursor-pointer text-gray-800 min-w-0"
-                                                onClick={() => setSelectedScheme(
-                                                    selectedScheme?.name === scheme.name ? null : scheme
-                                                )}
-                                            >
-                                                <Plus
-                                                    className={`h-4 w-4 text-[var(--brand-gold-1)] transition-transform duration-300 shrink-0 ${selectedScheme?.name === scheme.name ? "rotate-45" : ""
-                                                        }`}
-                                                />
-                                                <span className="truncate">{scheme.name}</span>
-                                            </h4>
+                            {/* Plan Key Highlights Grid */}
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <div className="bg-white border border-[var(--brand-maroon)]/10 rounded-xl p-3 text-left shadow-xs">
+                                    <span className="text-[10px] uppercase font-semibold text-gray-500 block">Investment Type</span>
+                                    <span className="text-xs sm:text-sm font-bold text-[var(--brand-maroon)]">
+                                        Flexible / Custom
+                                    </span>
+                                </div>
+                                <div className="bg-white border border-[var(--brand-maroon)]/10 rounded-xl p-3 text-left shadow-xs">
+                                    <span className="text-[10px] uppercase font-semibold text-gray-500 block">Making Charges</span>
+                                    <span className="text-xs sm:text-sm font-bold text-green-600">
+                                        0% FREE
+                                    </span>
+                                </div>
+                                <div className="bg-white border border-[var(--brand-maroon)]/10 rounded-xl p-3 text-left shadow-xs">
+                                    <span className="text-[10px] uppercase font-semibold text-gray-500 block">Wastage Charges</span>
+                                    <span className="text-xs sm:text-sm font-bold text-green-600">
+                                        0% FREE
+                                    </span>
+                                </div>
+                                <div className="bg-white border border-[var(--brand-maroon)]/10 rounded-xl p-3 text-left shadow-xs">
+                                    <span className="text-[10px] uppercase font-semibold text-gray-500 block">Purity Assured</span>
+                                    <span className="text-xs sm:text-sm font-bold text-amber-600">
+                                        100% BIS 916
+                                    </span>
+                                </div>
+                            </div>
 
-                                            <button
-                                                onClick={() => handleOpenEnroll(scheme)}
-                                                className="cursor-pointer text-[var(--brand-maroon)] font-bold bg-[var(--brand-gold-1)]/30 hover:bg-[var(--brand-gold-1)]/50 px-3 py-1 rounded-md text-xs transition-colors shrink-0"
-                                            >
-                                                {scheme.amount}
-                                            </button>
+                            {/* Plan Privileges & Details List */}
+                            <div className="bg-white border border-[var(--brand-maroon)]/10 rounded-xl p-4 sm:p-5 space-y-2.5 shadow-xs">
+                                <h5 className="text-xs font-bold text-gray-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                    <ShieldCheck className="w-4 h-4 text-[var(--brand-maroon)]" />
+                                    Plan Details & Investor Privileges
+                                </h5>
+                                <div className="space-y-2">
+                                    {selectedCollection.schemes[0].features?.map((feat: string, fIdx: number) => (
+                                        <div key={fIdx} className="text-xs sm:text-sm text-gray-700 flex items-start gap-2.5">
+                                            <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                            <span>{feat}</span>
                                         </div>
+                                    ))}
+                                </div>
+                            </div>
 
-                                        <AnimatePresence>
-                                            {selectedScheme?.name === scheme.name && (
-                                                <motion.div
-                                                    initial={{ height: 0, opacity: 0 }}
-                                                    animate={{ height: "auto", opacity: 1 }}
-                                                    exit={{ height: 0, opacity: 0 }}
-                                                    transition={{ duration: 0.2 }}
-                                                    className="overflow-hidden"
-                                                >
-                                                    <div className="mt-3 pt-3 border-t border-dashed border-gray-200 space-y-2">
-                                                        {selectedScheme.features?.map((i: any, index: any) => (
-                                                            <h6 key={index} className="text-xs text-gray-600 flex items-start gap-1.5 font-light">
-                                                                <span className="text-[var(--brand-gold-1)]">&bull;</span> <span>{i}</span>
-                                                            </h6>
-                                                        ))}
-
-                                                        <div className="pt-3">
-                                                            <Button
-                                                                onClick={() => handleOpenEnroll(scheme)}
-                                                                className="w-full bg-[var(--brand-maroon)] text-white hover:bg-[var(--brand-maroon)]/90 rounded-full cursor-pointer py-2 text-xs"
-                                                            >
-                                                                Enroll in {scheme.name}
-                                                            </Button>
-                                                        </div>
-                                                    </div>
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
+                            {/* Contact Information for Investment */}
+                            <div className="bg-gradient-to-br from-amber-50/70 via-white to-amber-50/40 border-2 border-[var(--brand-gold-1)]/60 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+                                <div className="border-b border-amber-200/60 pb-3">
+                                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-100 text-[var(--brand-maroon)] text-[10px] font-bold uppercase tracking-wider mb-1.5">
+                                        <TrendingUp className="w-3.5 h-3.5 text-[var(--brand-gold-1)]" />
+                                        Investment Advisory & Enrollment
                                     </div>
-                                ))}
+                                    <h4 className="text-base sm:text-lg font-bold text-[var(--brand-maroon)]">
+                                        Contact Information for Investment
+                                    </h4>
+                                    <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                                        Connect directly with our investment specialists to structure your customized portfolio, lock live bullion rates, or enroll.
+                                    </p>
+                                </div>
+
+                                {/* Quick Contact Action Buttons */}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <a
+                                        href="tel:+919849760254"
+                                        className="flex items-center justify-center gap-2.5 px-4 py-3 bg-[var(--brand-maroon)] hover:bg-[var(--brand-maroon)]/90 text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.01]"
+                                    >
+                                        <Phone className="w-4 h-4 text-[var(--brand-gold-1)]" />
+                                        <span>Call: +91 9849760254</span>
+                                    </a>
+
+                                    <a
+                                        href="https://wa.me/919533942594?text=Hi%20Purnima%20Jeweller%2C%20I%20am%20interested%20in%20the%20Sovereign%20Gold%20Wealth%20Portfolio%20investment%20plan."
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center justify-center gap-2.5 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.01]"
+                                    >
+                                        <WhatsAppIcon className="w-4 h-4 fill-current" />
+                                        <span>Chat on WhatsApp</span>
+                                    </a>
+                                </div>
+
+                                {/* Additional Contact Details */}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs text-gray-600">
+                                    <div className="flex items-start gap-2.5 bg-white/90 p-2.5 rounded-xl border border-amber-200/50">
+                                        <Mail className="w-4 h-4 text-[var(--brand-maroon)] shrink-0 mt-0.5" />
+                                        <div className="min-w-0">
+                                            <span className="text-[10px] text-gray-400 block font-medium">Email Desk</span>
+                                            <a href="mailto:contact@purnimajeweller.com" className="font-semibold text-[var(--brand-maroon)] truncate block hover:underline">
+                                                contact@purnimajeweller.com
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-start gap-2.5 bg-white/90 p-2.5 rounded-xl border border-amber-200/50">
+                                        <Clock className="w-4 h-4 text-[var(--brand-maroon)] shrink-0 mt-0.5" />
+                                        <div className="min-w-0">
+                                            <span className="text-[10px] text-gray-400 block font-medium">Business Hours</span>
+                                            <span className="font-semibold text-[var(--brand-maroon)] block">
+                                                Mon - Sun: 11 AM - 10 PM
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div className="sm:col-span-2 flex items-start gap-2.5 bg-white/90 p-2.5 rounded-xl border border-amber-200/50">
+                                        <MapPin className="w-4 h-4 text-[var(--brand-maroon)] shrink-0 mt-0.5" />
+                                        <div className="min-w-0">
+                                            <span className="text-[10px] text-gray-400 block font-medium">Showroom Location</span>
+                                            <span className="font-semibold text-[var(--brand-maroon)] block">
+                                                21-6-400 Ghanshi Bazar, Jhula, Near High Court, Hyderabad, Telangana
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    ) : (
+                        <div className="flex flex-col h-full justify-between">
+                            <div className="p-1 sm:p-2">
+                                <div className="border-b border-[var(--brand-maroon)]/10 pb-4">
+                                    <h2 className="text-2xl sm:text-3xl font-bold text-[var(--brand-maroon)]">
+                                        {selectedCollection.title}
+                                    </h2>
+                                    <p className="mt-1 text-gray-600 text-sm font-light">
+                                        {selectedCollection.subtitle} &bull; {selectedCollection.amount}
+                                    </p>
+                                </div>
+
+                                <div className="mt-6 space-y-4">
+                                    {selectedCollection.schemes.map((scheme: any) => (
+                                        <div
+                                            key={scheme.name}
+                                            className="border border-[var(--brand-maroon)]/10 rounded-xl p-4 bg-white hover:border-[var(--brand-gold-1)]/50 transition-colors"
+                                        >
+                                            <div className="flex flex-wrap justify-between items-center gap-2">
+                                                <h4
+                                                    className="font-semibold flex items-center gap-2 cursor-pointer text-gray-800 min-w-0"
+                                                    onClick={() => setSelectedScheme(
+                                                        selectedScheme?.name === scheme.name ? null : scheme
+                                                    )}
+                                                >
+                                                    <Plus
+                                                        className={`h-4 w-4 text-[var(--brand-gold-1)] transition-transform duration-300 shrink-0 ${selectedScheme?.name === scheme.name ? "rotate-45" : ""
+                                                            }`}
+                                                    />
+                                                    <span className="truncate">{scheme.name}</span>
+                                                </h4>
+
+                                                <button
+                                                    onClick={() => handleOpenEnroll(scheme)}
+                                                    className="cursor-pointer text-[var(--brand-maroon)] font-bold bg-[var(--brand-gold-1)]/30 hover:bg-[var(--brand-gold-1)]/50 px-3 py-1 rounded-md text-xs transition-colors shrink-0"
+                                                >
+                                                    {scheme.amount}
+                                                </button>
+                                            </div>
+
+                                            <AnimatePresence>
+                                                {selectedScheme?.name === scheme.name && (
+                                                    <motion.div
+                                                        initial={{ height: 0, opacity: 0 }}
+                                                        animate={{ height: "auto", opacity: 1 }}
+                                                        exit={{ height: 0, opacity: 0 }}
+                                                        transition={{ duration: 0.2 }}
+                                                        className="overflow-hidden"
+                                                    >
+                                                        <div className="mt-3 pt-3 border-t border-dashed border-gray-200 space-y-2">
+                                                            {selectedScheme.features?.map((i: any, index: any) => (
+                                                                <h6 key={index} className="text-xs text-gray-600 flex items-start gap-1.5 font-light">
+                                                                    <span className="text-[var(--brand-gold-1)]">&bull;</span> <span>{i}</span>
+                                                                </h6>
+                                                            ))}
+
+                                                            <div className="pt-3">
+                                                                <Button
+                                                                    onClick={() => handleOpenEnroll(scheme)}
+                                                                    className="w-full bg-[var(--brand-maroon)] text-white hover:bg-[var(--brand-maroon)]/90 rounded-full cursor-pointer py-2 text-xs"
+                                                                >
+                                                                    Enroll in {scheme.name}
+                                                                </Button>
+                                                            </div>
+                                                        </div>
+                                                    </motion.div>
+                                                )}
+                                            </AnimatePresence>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </motion.div>
             </div>
 

@@ -1,6 +1,6 @@
 // config.ts
 
-const DEV_URL = 'http://localhost:3005/api'
+// const PROD_URL = 'http://localhost:3005/api'
 const PROD_URL = 'https://backend.purnimajeweller.com/api'
 
 // Base URLs
@@ -31,6 +31,7 @@ export const ENDPOINTS = {
   USER_PROFILE: "/v1/profile",
   UPDATE_PROFILE: "/v1/profile",
   USER_SCHEMES: "/v1/subscriptions/user",
+  USER_INVESTMENTS: "/v1/investments/getpayment",
 
   // Wishlist
   WISHLIST: "/v1/wishlist",

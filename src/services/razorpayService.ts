@@ -62,7 +62,7 @@ export async function createSchemeOrder(
   const data = res.data;
   return {
     ...data,
-    key_id: data.key_id || 'rzp_live_TItJkmUhM80yx7',
+    key_id: data.key_id || 'rzp_test_TItfBw3TP7L8nf',
   };
 }
 

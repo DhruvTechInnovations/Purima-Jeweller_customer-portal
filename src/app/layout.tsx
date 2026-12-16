@@ -6,9 +6,10 @@ import Providers from "../providers/QueryProvider";
 import { AuthProvider } from "../providers/AuthProvider";
 import Banner from "../components/Banner";
 import { Toaster } from "sonner";
+import WhatsAppButton from "../components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Purnima Jewellers | Timeless Elegance, Trusted Savings",
+  title: "Purnima Jeweller | Timeless Elegance, Trusted Savings",
   description:
     "Discover exquisite BIS hallmarked jewellery crafted with precision and care. Save smartly with our gold schemes at Purnima Jewellers.",
 };
@@ -30,6 +31,7 @@ export default function RootLayout({
               <main className="flex-1">{children}</main>
               <Footer />
             </div>
+            <WhatsAppButton />
           </AuthProvider>
         </Providers>
       </body>

@@ -120,8 +120,16 @@ export default function Footer() {
             <ul className="space-y-4 mb-6">
               <li className="flex items-start space-x-3 text-white/80">
                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                <span>21-6-400 Ghanshi Bazar Jhula, Near High Court Hyderabad, Telangana</span>
-              </li>
+                <Link
+                  className="flex flex-col cursor-pointer text-gray-400 hover:text-white transition-colors"
+                  href="https://www.google.com/maps/search/?api=1&query=21-6-400+Ghansi+Bazar+Jhula+Near+High+Court+Hyderabad+Telangana"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>21-6-400, Ghansi Bazar Jhula,</span>
+                  <span>Near High Court, Hyderabad,</span>
+                  <span>Telangana, India</span>
+                </Link>              </li>
               <li className="flex items-center space-x-3 text-white/80">
                 <Phone className="w-5 h-5 flex-shrink-0" />
                 <a

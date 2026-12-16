@@ -30,6 +30,33 @@ export interface UserSchemeSubscription {
   created_at?: string;
 }
 
+export interface UserInvestment {
+  id: string | number;
+  payment_id?: string | number;
+  investment_amount?: number;
+  investment_name?: string;
+  scheme_name?: string;
+  title?: string;
+  investment_type?: string;
+  type?: string;
+  amount_inr?: number;
+  invested_amount?: number;
+  amount?: number;
+  gold_grams?: number;
+  gold_weight?: number;
+  weight_grams?: number;
+  gold_rate_per_gram?: number;
+  locked_rate?: number;
+  investment_date?: string;
+  maturity_date?: string;
+  status?: string;
+  investment_status?: string;
+  reference_id?: string;
+  receipt_number?: string;
+  notes?: string;
+  created_at?: string;
+}
+
 export const userService = {
   /**
    * Fetch full user profile details from backend (purnimaJeweller.users / registrations)
@@ -54,6 +81,20 @@ export const userService = {
   async getUserSchemes(): Promise<UserSchemeSubscription[]> {
     const res = await private_api.get(ENDPOINTS.USER_SCHEMES);
     const list = res.data?.data || res.data || [];
+    return Array.isArray(list) ? list : [];
+  },
+
+  /**
+   * Fetch user bulk gold investments from backend (authenticated via auth token)
+   */
+  async getUserInvestments(): Promise<UserInvestment[]> {
+    const res = await private_api.get(ENDPOINTS.USER_INVESTMENTS);
+    const list =
+      res.data?.payments ||
+      res.data?.investments ||
+      res.data?.data ||
+      res.data ||
+      [];
     return Array.isArray(list) ? list : [];
   },
 };
